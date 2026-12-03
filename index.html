@@ -1,3 +1,5 @@
+<!-- Party MAPS V17.4.62 — BAYAR LANCAR + QRIS GAMBAR — Turunan dari V17.4.61 — 3 Des 2026 — APP_VERSI V17.4.62; (1) Modal bayar QRIS menampilkan gambar QRIS dari kontrol (pengaturan.bayar.qris.gambar), fallback ke teks-URL lama. (2) Setelah kirim bukti bayar, app auto-cek status tiap 5 detik sampai 5 menit — begitu admin setujui, chat pribadi langsung terbuka tanpa ketuk Cek Status manual. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.61 — HEADER KETUTUP DI CHROME — Turunan dari V17.4.60 — 3 Des 2026 — APP_VERSI V17.4.61; (1) aturHeaderChat: header tidak lagi disembunyikan hanya karena chat pribadi masih aktif — header tampil lagi begitu halaman Peta dibuka, sembunyi hanya saat halaman Chat yang tampil. (2) Kartu Posisi Online digeser ke bawah tombol zoom peta (top 76px) supaya tidak menimpa tombol +/−. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.60 — TAUTAN INFORMASI VIRAL — Turunan dari V17.4.59 — 3 Des 2026 — APP_VERSI V17.4.60; baris Informasi Viral (Berita Viral Terbaru, Grid.ID) ditambah ke blok Situs Terkait, mengarah ke halaman tag viral grid.id/tag/viral. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.59 — TAUTAN KOMUNITAS KENCAN — Turunan dari V17.4.58 — 3 Des 2026 — APP_VERSI V17.4.59; baris Komunitas Kencan (Setipe) ditambah ke blok Situs Terkait, situs resmi biro jodoh online buatan Indonesia setipe.com untuk cari pasangan serius. Bukan konten dewasa. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.58 — TAUTAN KOMUNITAS TRAVELING — Turunan dari V17.4.57 — 3 Des 2026 — APP_VERSI V17.4.58; baris Komunitas Traveling (Backpacker Jakarta) ditambah ke blok Situs Terkait, situs resmi komunitas backpackerjakarta.com — komunitas traveling Jabodetabek (Jakarta + Depok, Bogor, Tangerang, Bekasi), cocok dengan cakupan Party Maps. File sebelumnya tidak diubah -->
@@ -1090,7 +1092,7 @@ async function muatOnlinePeta(){
   });
   let box=document.getElementById('kotakPosisiOnline');
   let pm=document.getElementById('petaMap');
-  if(!box && pm){ box=document.createElement('div'); box.id='kotakPosisiOnline'; box.style.cssText='position:absolute;top:8px;left:8px;z-index:500;background:rgba(255,255,255,.92);border:1px solid #ddd;border-radius:10px;padding:6px 8px;font-size:11px;line-height:1.5;max-width:75%;pointer-events:none'; pm.appendChild(box); }
+  if(!box && pm){ box=document.createElement('div'); box.id='kotakPosisiOnline'; box.style.cssText='position:absolute;top:76px;left:8px;z-index:500;background:rgba(255,255,255,.92);border:1px solid #ddd;border-radius:10px;padding:6px 8px;font-size:11px;line-height:1.5;max-width:75%;pointer-events:none'; pm.appendChild(box); }
   if(box){ let lines=arr.filter(function(u){ return u.lat!=null && u.lng!=null; }).map(function(u){ let kc=(function(a,b){ let f=function(x){ let n=Number(x); return isNaN(n)?String(x):n.toFixed(5); }; return f(a)+', '+f(b); })(u.lat,u.lng); let lf=u.foto||(u.nama===(CURRENT_USER&&CURRENT_USER.nama) && CURRENT_USER.foto)||''; return (lf?'<img src="'+lf+'" style="width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle"> ':'')+'🔴 '+(u.nama||'User')+'<br><span style="color:#555">📍 '+kc+'</span>'; }); box.innerHTML=lines.length?('<b>📍 Posisi Online</b><br>'+lines.join('<br>')):''; box.style.display=lines.length?'block':'none'; }
   _onlinePetaJalan=false;
 }
@@ -1441,7 +1443,7 @@ function aturMapNempel(){
   m.style.top=pad+'px';
 }
 if(window.addEventListener){ window.addEventListener('resize', aturMapNempel); window.addEventListener('orientationchange', aturMapNempel); }
-var APP_VERSI='V17.4.60';
+var APP_VERSI='V17.4.62';
 var _bannerIklanLink='', _bannerIklanTerakhir='', _bannerIklanTutup=false;
 function tutupBannerIklan(){ _bannerIklanTutup=true; let b=document.getElementById('bannerIklan'); if(b) b.style.display='none'; }
 function bukaBannerIklan(){ if(_bannerIklanLink) window.open(_bannerIklanLink,'_blank'); }
@@ -1477,7 +1479,7 @@ function toggleFullScreenPeta(){
   terapkanTombolHeaderPeta();
   setTimeout(function(){ if(_petaMap) _petaMap.invalidateSize(); }, 60);
 }
-function aturHeaderChat(){ var pp=document.getElementById('petaPage'); var diChat=pp && pp.style.display==='none'; var priv=typeof CHAT_AKTIF!=='undefined' && CHAT_AKTIF && CHAT_AKTIF.type==='private'; document.body.classList.toggle('chat-tanpa-header', !!(diChat || priv)); }
+function aturHeaderChat(){ var pp=document.getElementById('petaPage'); var diChat=pp && pp.style.display==='none'; document.body.classList.toggle('chat-tanpa-header', !!diChat); }
 async function tampilHalaman(nama){
   tutupDropdownLokasi();
   if(nama!=='peta' && _petaFullscreen){ _petaFullscreen=false; document.body.classList.remove('peta-fullscreen'); }
@@ -1618,7 +1620,7 @@ function renderPrivateList(){
 }
 // ===== Chat pribadi diatur dari Kontrol: Gratis / Berbayar + Rekening / QRIS / VA + format =====
 var PENGATURAN={chatMode:'gratis',chatHarga:10000,bayar:{rekening:{aktif:true,bank:'',nomor:'',nama:''},qris:{aktif:true,teks:''},va:{aktif:false,bank:'',nomor:'',nama:''}},formatKode:'PM-',formatPesan:'Halo {nama}, untuk buka chat pribadi dengan {lawan}, bayar {harga} via {metode}.\nKode bayar: {kode}\nSetelah bayar, ketuk "Saya Sudah Bayar" dan tunggu verifikasi admin.'};
-var BAYAR_LAWAN='', BAYAR_METODE='', BAYAR_KODE='';
+var BAYAR_LAWAN='', BAYAR_METODE='', BAYAR_KODE='', BAYAR_POLL=null, BAYAR_POLL_N=0;
 function hargaRupiah(n){ n=parseInt(n||0,10)||0; return 'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
 var GRATIS_PRIVATE=[];
 function userGratis(){ return !!(CURRENT_USER && GRATIS_PRIVATE.some(function(n){ return String(n).toLowerCase().trim()===String(CURRENT_USER.nama).toLowerCase().trim(); })); }
@@ -1647,7 +1649,7 @@ function tampilBayarPrivate(nama){
   BAYAR_KODE=(PENGATURAN.formatKode||'PM-')+namaBersih(CURRENT_USER.nama)+'-'+String(Date.now()).slice(-6);
   renderBayarModal(); document.getElementById('bayarModal').classList.add('show');
 }
-function tutupBayar(){ document.getElementById('bayarModal').classList.remove('show'); }
+function tutupBayar(){ if(BAYAR_POLL){ clearInterval(BAYAR_POLL); BAYAR_POLL=null; } document.getElementById('bayarModal').classList.remove('show'); }
 function isiPesanBayar(){
   let t=PENGATURAN.formatPesan||'';
   return esc(t).replace(/\{nama\}/g, CURRENT_USER?CURRENT_USER.nama:'').replace(/\{harga\}/g, hargaRupiah(PENGATURAN.chatHarga)).replace(/\{lawan\}/g, BAYAR_LAWAN).replace(/\{metode\}/g, BAYAR_METODE.toUpperCase()).replace(/\{kode\}/g, BAYAR_KODE).replace(/\n/g,'<br>');
@@ -1655,7 +1657,7 @@ function isiPesanBayar(){
 function detailMetodeBayar(){
   let b=PENGATURAN.bayar||{};
   if(BAYAR_METODE==='rekening'){ let r=b.rekening||{}; return '<b>🏦 Transfer Rekening</b><br>Bank: '+esc(r.bank||'-')+'<br>Nomor: <b>'+esc(r.nomor||'-')+'</b><br>Atas nama: '+esc(r.nama||'-'); }
-  if(BAYAR_METODE==='qris'){ let q=b.qris||{}; return '<b>📱 QRIS</b><br>'+esc(q.teks||'Scan QRIS merchant')+(String(q.teks||'').indexOf('http')===0?'<br><img src="'+esc(q.teks)+'" style="max-width:180px;border-radius:10px;margin-top:6px">':''); }
+  if(BAYAR_METODE==='qris'){ let q=b.qris||{}; return '<b>📱 QRIS</b><br>'+esc(q.teks||'Scan QRIS merchant')+(q.gambar?'<br><img src="'+q.gambar+'" style="max-width:220px;border-radius:10px;margin-top:6px">':(String(q.teks||'').indexOf('http')===0?'<br><img src="'+esc(q.teks)+'" style="max-width:180px;border-radius:10px;margin-top:6px">':'')); }
   let a=b.va||{}; return '<b>🧾 Virtual Account</b><br>Bank: '+esc(a.bank||'-')+'<br>Nomor VA: <b>'+esc(a.nomor||'-')+'</b><br>Atas nama: '+esc(a.nama||'-');
 }
 function renderBayarModal(){
@@ -1666,7 +1668,7 @@ function renderBayarModal(){
 function pilihMetodeBayar(m){ BAYAR_METODE=m; renderBayarModal(); }
 async function kirimBuktiBayar(){
   if(FB_ON){ try{ await fbFetch('/pembayaran.json',{method:'POST',body:JSON.stringify({nama:CURRENT_USER.nama,lawan:BAYAR_LAWAN,metode:BAYAR_METODE,harga:PENGATURAN.chatHarga||0,kode:BAYAR_KODE,t:Date.now(),status:'menunggu'})}); }catch(e){} }
-  let el=document.getElementById('bayarIsi'); if(el) el.innerHTML='<div style="text-align:center;padding:14px 4px">⏳ <b>Menunggu verifikasi admin...</b><br><span style="font-size:13px;color:#777">Kode bayar: '+esc(BAYAR_KODE)+' • '+esc(BAYAR_LAWAN)+'</span></div><button class="btn bOren" style="width:100%;margin-top:12px" onclick="cekStatusBayar()">🔄 Cek Status</button>';
+  let el=document.getElementById('bayarIsi'); if(el) el.innerHTML='<div style="text-align:center;padding:14px 4px">⏳ <b>Menunggu verifikasi admin...</b><br><span style="font-size:12px;color:#777">Otomatis cek tiap 5 detik — begitu admin setujui, chat langsung terbuka.</span><br><span style="font-size:13px;color:#777">Kode bayar: '+esc(BAYAR_KODE)+' • '+esc(BAYAR_LAWAN)+'</span></div><button class="btn bOren" style="width:100%;margin-top:12px" onclick="cekStatusBayar()">🔄 Cek Status</button>'; if(BAYAR_POLL) clearInterval(BAYAR_POLL); BAYAR_POLL_N=0; BAYAR_POLL=setInterval(async function(){ BAYAR_POLL_N++; if(await cekAksesPrivate(BAYAR_LAWAN)){ clearInterval(BAYAR_POLL); BAYAR_POLL=null; tutupBayar(); try{ localStorage.setItem('party_private_akses_'+namaBersih(BAYAR_LAWAN),'1'); }catch(e){} bukaPrivateLangsung(BAYAR_LAWAN); return; } if(BAYAR_POLL_N>=60){ clearInterval(BAYAR_POLL); BAYAR_POLL=null; } }, 5000);
 }
 async function cekStatusBayar(){
   if(await cekAksesPrivate(BAYAR_LAWAN)){ tutupBayar(); try{ localStorage.setItem('party_private_akses_'+namaBersih(BAYAR_LAWAN),'1'); }catch(e){} bukaPrivateLangsung(BAYAR_LAWAN); return; }
