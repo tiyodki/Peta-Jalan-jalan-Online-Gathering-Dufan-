@@ -1,3 +1,5 @@
+<!-- Party MAPS V17.4.51 — AUTO PERBARUI LOKASI — Turunan dari V17.4.50 — 3 Des 2026 — APP_VERSI V17.4.51; lokasi kini diperbarui otomatis tanpa tekan tombol: titik Kamu di peta utama ikut bergerak saat user jalan, GPS yang sempat error dicoba lagi otomatis tiap 60 detik, posisi basi >30 detik ditembak ulang sekali, watch yang mandek dinyalakan lagi, balik ke app langsung refresh. Tombol header GPS mati sengaja tetap dihormati (auto tidak melawan). -->
+<!-- Party MAPS V17.4.50 — HAPUS SCRIPT UPDATE VERSI — Turunan dari V17.4.49 — 3 Des 2026 — APP_VERSI V17.4.50; script update versi dihapus total: banner #bannerUpdate, tombol #btnUpdateVersi, fungsi cekUpdateApp/bukaUpdateApp/klikUpdateVersi/sinkronTombolUpdateVersi, variabel _updateUrl/_updateTipe/_updateDitampilkan, 2 pemanggil, CSS fullscreen bannerUpdate. Update kini hanya lewat upload file baru ke GitHub Pages. -->
 <!-- Party MAPS V17.4.49 — SEO KATA PENCARIAN + AUTO VIRAL — Turunan dari V17.4.48 — 3 Des 2026 — APP_VERSI V17.4.49; head ditambah title kata kunci, meta description/keywords, Open Graph, JSON-LD, noscript kalimat kata kunci; script auto viral memutar 6 kata viral per hari ke meta keywords/description tanpa edit file. Tampilan tidak berubah. -->
 <!-- Party MAPS V17.4.48 — LOGIN DI PETA FULLSCREEN + HAPUS HEADER CHAT — Turunan dari V17.4.47 — 3 Des 2026 — APP_VERSI V17.4.48; tombol Login melayang di pojok kiri atas peta fullscreen (muncul kalau belum login) dan modal naik ke z-index 9999 supaya tidak tertutup peta fullscreen; header app disembunyikan di halaman chat room & chat pribadi (tab Chat/Peta + bar room tetap); buka chat pribadi kini pindah ke halaman chat. -->
 <!-- Party MAPS V17.4.47 — LOGOUT AUTO-KICK FIREBASE — Turunan dari V17.4.46 — 2 Des 2026 — APP_VERSI V17.4.47; user yang klik logout ditulis ke /kick/<nama> di Firebase (alasan logout + waktu). Semua tab/HP lain yang masih login dengan nama itu mengecek /kick tiap 3 detik dan dipaksa logout (tanpa popup, tanpa tulis kick lagi). Login baru menghapus catatan kick sendiri + reset waktu login, jadi tidak ke-kick oleh catatan lama. File sebelumnya tidak diubah -->
@@ -160,7 +162,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden} body{display:flex;flex-di
 .pinIconPeta{background:none;border:none}.pinIconPeta span{font-size:26px;line-height:30px;display:block;text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 .leaflet-container{touch-action:pan-y}
 #petaPage{flex:1 1 auto;height:calc(100vh - 118px);height:calc(100dvh - 118px);overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-body.peta-fullscreen header, body.peta-fullscreen #tabBar, body.peta-fullscreen #bannerIklan, body.peta-fullscreen #bannerUpdate{ display:none !important; }
+body.peta-fullscreen header, body.peta-fullscreen #tabBar, body.peta-fullscreen #bannerIklan{ display:none !important; }
 body.peta-fullscreen #petaPage{ position:fixed !important; inset:0 !important; z-index:200 !important; padding:0 !important; background:#fff; }
 body.peta-fullscreen #petaPage > div:not(#petaMap){ display:none !important; }
 body.peta-fullscreen #petaMap{ height:100vh !important; height:100dvh !important; border-radius:0 !important; border:none !important; }
@@ -172,7 +174,7 @@ body.peta-fullscreen #btnKeluarFullPeta{ display:block !important; } #btnLoginPe
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>🎡 Rekreasi</b><button class="btn bAbu" onclick="tutupDropdownLokasi()" style="padding:4px 10px;font-size:12px">✖ Tutup</button></div>
   <div style="font-size:12px;color:#777;margin-bottom:8px">Pilih kota / kategori — info-nya otomatis tampil di bawah peta.</div>
   <div id="listRekreasi"></div>
-</div></header><div id="bannerIklan" style="display:none;position:relative;background:#fff;border-bottom:2px solid #ffe0b2;padding:8px 12px"></div><div id="bannerUpdate" style="display:none;background:#fff3e0;border-bottom:2px solid #ff6f00;padding:8px 12px;font-size:13px;color:#3e2723"></div>
+</div></header><div id="bannerIklan" style="display:none;position:relative;background:#fff;border-bottom:2px solid #ffe0b2;padding:8px 12px"></div>
 <div id="tabBar" style="display:flex;gap:8px;padding:8px 12px"><button class="btn bPutih" id="tabChat" onclick="tampilHalaman('chat')">💬 Chat</button><button class="btn bOren" id="tabPeta" onclick="tampilHalaman('peta')">🗺️ Peta</button></div>
 <div id="roomBar"><button id="btnBackGlobal" class="btn bAbu" style="display:none;padding:8px 14px" onclick="kembaliGlobal()" title="Keluar & kembali ke Chat Room">← Keluar</button><b id="roomTitle">💬 Global Room</b><span id="roomHint" style="font-size:12px;color:#888">Chat bareng semua orang</span><span id="fbStatus" style="font-size:11px;color:#888"></span><button class="btn bPutih" id="btnSuara" onclick="toggleSuara()" title="Suara notifikasi chat" style="padding:4px 10px;font-size:12px;margin-left:auto">🔔</button><button class="btn bPutih" id="btnNotif" onclick="mintaIzinNotif()" title="Izinkan notifikasi HP — bekerja saat app di background" style="padding:4px 10px;font-size:12px">🔕 Notif</button></div>
 <div id="wrap">
@@ -208,7 +210,7 @@ body.peta-fullscreen #btnKeluarFullPeta{ display:block !important; } #btnLoginPe
     <button class="btn bPutih" id="fbtn_acara" onclick="setF('Acara',this)">🎤 Acara</button>
     <button class="btn bPutih" id="fbtn_panggung" onclick="setF('Panggung',this)">🎪 Panggung</button>
     <button class="btn bPutih" id="fbtn_tempat" onclick="setF('Tempat',this)">📍 Tempat</button>
-    <button class="btn bPutih" id="fbtn_movie" onclick="setF('Movie',this)">🎬 Movie</button><button id="btnUpdateVersi" class="btn bPutih" onclick="klikUpdateVersi()" title="Cek update dari kontrol" style="opacity:.55">🔄 Update Versi</button>
+    <button class="btn bPutih" id="fbtn_movie" onclick="setF('Movie',this)">🎬 Movie</button>
   </div>
   <div id="cariUserBox" style="display:flex;gap:6px;margin-bottom:8px"><input id="inputCariUser" placeholder="🔍 Cari user online..." oninput="cariUser()" style="flex:1;padding:10px;border:1px solid #ddd;border-radius:10px;font-size:14px"><button class="btn bOren" onclick="cariUser()" style="padding:10px 14px">Cari</button></div><div id="hasilCariUser" style="margin-bottom:10px"></div><div style="margin-bottom:8px"><span id="statusSync" style="font-size:11px;color:#777"></span></div>
   <div id="hasilFilterBawah" style="margin-bottom:10px"></div>
@@ -463,7 +465,7 @@ function perbaruiTombolGPS(){
 }
 function toggleGPS(){
   if(!CURRENT_USER){ alert('Login dulu untuk menyalakan GPS.'); bukaLogin(); return; }
-  if(gpsNyala()){ hentikanLivePosisi(); _gpsDitolak=true; perbaruiTombolGPS(); return; }
+  if(gpsNyala()){ hentikanLivePosisi(); _gpsDitolak=true; _gpsMatiSengaja=true; perbaruiTombolGPS(); return; }
   _gpsDariHeader=true;
   mintaKonfirmasiGPS(CURRENT_USER.nama);
   _gpsSambutan='';
@@ -492,27 +494,6 @@ function lompatKeUser(nama){
     try{ if(_petaMap) _petaMap.flyTo([u.lat,u.lng],17,{duration:1.2}); }catch(e){ try{ _petaMap.setView([u.lat,u.lng],17); }catch(e2){} }
   }, 900);
 }
-// ===== Tombol Update Versi di filter bawah (V17.4.34): link dari kontrol /app_update =====
-function sinkronTombolUpdateVersi(u){
-  var b=document.getElementById('btnUpdateVersi'); if(!b) return;
-  if(u && u.url && String(u.versi)!==String(APP_VERSI)){
-    b.textContent='🔄 Update Versi: '+u.versi;
-    b.style.opacity='1'; b.style.background='#ff6f00'; b.style.color='#fff';
-    b.title='Buka versi baru '+u.versi+' dari kontrol';
-  } else {
-    b.textContent='🔄 Update Versi';
-    b.style.opacity='.55'; b.style.background=''; b.style.color='';
-    b.title='Cek update dari kontrol';
-  }
-}
-async function klikUpdateVersi(){
-  if(_updateUrl){ bukaUpdateApp(); return; }
-  try{ await cekUpdateApp(); }catch(e){}
-  if(_updateUrl) return;
-  var b=document.getElementById('btnUpdateVersi'); if(!b) return;
-  b.textContent='✅ Sudah versi terbaru ('+APP_VERSI+')'; b.style.opacity='1'; b.style.background=''; b.style.color='';
-  setTimeout(function(){ sinkronTombolUpdateVersi(null); }, 3000);
-}
 var _loginAt=0;
 function kunciNamaFirebase(nm){ return String(nm||'').replace(/[^a-zA-Z0-9]/g,'_'); }
 function hapusKickSendiri(nm){ if(!nm||!FB_ON) return; try{ fbFetch('/kick/'+kunciNamaFirebase(nm)+'.json',{method:'DELETE'}).catch(function(){}); }catch(e){} }
@@ -531,7 +512,7 @@ function klikLoginLogout(){
   if(CURRENT_USER){ doLogout(); } else { bukaLogin(); }
 }
 async function doLogout(diam){
-  hentikanLivePosisi(); _gpsDitolak=false;
+  hentikanLivePosisi(); _gpsDitolak=false; _gpsMatiSengaja=false;
   let nama=CURRENT_USER?CURRENT_USER.nama:'';
   if(nama && FB_ON){ try{ await Promise.race([fbFetch('/online/'+nama.replace(/[^a-zA-Z0-9]/g,'_')+'.json',{method:'DELETE'}), new Promise(function(res){ setTimeout(res,1500); })]); }catch(e){} }
   if(nama && FB_ON && !diam){ try{ await Promise.race([fbFetch('/kick/'+kunciNamaFirebase(nama)+'.json',{method:'PUT',body:JSON.stringify({nama:nama,alasan:'logout',t:Date.now()})}), new Promise(function(res){ setTimeout(res,1500); })]); }catch(e){} } // auto-kick: catatan kick di Firebase
@@ -1431,9 +1412,7 @@ function aturMapNempel(){
   m.style.top=pad+'px';
 }
 if(window.addEventListener){ window.addEventListener('resize', aturMapNempel); window.addEventListener('orientationchange', aturMapNempel); }
-var APP_VERSI='V17.4.49';
-var _updateUrl='', _updateDitampilkan=false;
-var _updateTipe='';
+var APP_VERSI='V17.4.51';
 var _bannerIklanLink='', _bannerIklanTerakhir='', _bannerIklanTutup=false;
 function tutupBannerIklan(){ _bannerIklanTutup=true; let b=document.getElementById('bannerIklan'); if(b) b.style.display='none'; }
 function bukaBannerIklan(){ if(_bannerIklanLink) window.open(_bannerIklanLink,'_blank'); }
@@ -1454,24 +1433,6 @@ async function cekBannerIklan(){
     box.style.display='block';
   }catch(e){}
 }
-async function cekUpdateApp(){
-  if(!FB_ON) return;
-  try{
-    let r=await fbFetch('/app_update.json');
-    if(!r || !r.ok) return;
-    let u=await r.json(); if(!u || !u.versi) return;
-    if(String(u.versi)===String(APP_VERSI)){ sinkronTombolUpdateVersi(null); return; }
-    _updateUrl=u.url||''; _updateTipe=u.tipe||''; sinkronTombolUpdateVersi(u);
-    if(_updateDitampilkan) return;
-    _updateDitampilkan=true;
-    let box=document.getElementById('bannerUpdate');
-    if(box){
-      box.style.display='block';
-      box.innerHTML='<b>🔄 Update tersedia: '+esc(u.versi)+'</b> — '+(u.pesan?esc(u.pesan):'Versi baru Party Maps tersedia.')+'<br><button class="btn bOren" style="margin-top:6px" onclick="bukaUpdateApp()">'+(u.tipe==='apk'?'⬇️ Download APK':'🌐 Buka Versi Baru')+'</button>'+(u.wajib?' <span style="font-size:11px;color:#b71c1c;font-weight:800">• Wajib update</span>':'');
-    }
-  }catch(e){}
-}
-function bukaUpdateApp(){ if(!_updateUrl) return; if(_updateTipe==='apk'){ window.open(_updateUrl,'_blank'); } else { location.href=_updateUrl; } }
 var _petaFullscreen=false;
 function terapkanTombolHeaderPeta(){
   var btn=document.getElementById('btnPribadi'); if(!btn) return;
@@ -1509,7 +1470,6 @@ async function tampilHalaman(nama){
     setFilterPeta('semua');
     renderRekreasi();
     renderFilterBawah();
-    cekUpdateApp();
     muatOnlinePeta();
     if(_petaInterval) clearInterval(_petaInterval);
     _petaInterval=setInterval(function(){ muatOnlinePeta(); }, 10000);
@@ -1854,21 +1814,31 @@ function renderMapPribadi(){
   }
 }
 // ===== Online =====
-var _watchId=null, _terakhirKirimPosisi=0;
+var _watchId=null, _terakhirKirimPosisi=0, _gpsMatiSengaja=false, _terakhirCobaGPS=0, _timerAutoLokasi=null, _terakhirRefreshPetaLokasi=0;
 function mulaiLivePosisi(){
   if(!CURRENT_USER || _gpsDitolak) return;
   if(_watchId!==null) return;
   if(typeof navigator==='undefined' || !navigator.geolocation) return;
   try{
-    _watchId=navigator.geolocation.watchPosition(function(pos){
+    _gpsMatiSengaja=false; _watchId=navigator.geolocation.watchPosition(function(pos){
       CURRENT_USER.lat=pos.coords.latitude; CURRENT_USER.lng=pos.coords.longitude; CURRENT_USER.tKoord=Date.now();
       try{ localStorage.setItem('chat_user', JSON.stringify(CURRENT_USER)); }catch(e){}
       KOORD[CURRENT_USER.nama]={lat:pos.coords.latitude,lng:pos.coords.longitude,t:Date.now()}; try{ localStorage.setItem('party_koordinat', JSON.stringify(KOORD)); }catch(e){}
-      if(Date.now()-_terakhirKirimPosisi>15000){ _terakhirKirimPosisi=Date.now(); publishOnline(); renderMapPribadi(); }
+      if(Date.now()-_terakhirKirimPosisi>15000){ _terakhirKirimPosisi=Date.now(); publishOnline(); renderMapPribadi(); segarkanPetaLokasiSaya(); }
     }, function(){ _gpsDitolak=true; }, {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
   }catch(e){}
 }
 function hentikanLivePosisi(){ if(_watchId!==null){ try{ navigator.geolocation.clearWatch(_watchId); }catch(e){} _watchId=null; } perbaruiTombolGPS(); }
+// ===== AUTO PERBARUI LOKASI (V17.4.51): tanpa tekan tombol apa pun =====
+function segarkanPetaLokasiSaya(){ try{ var pp=document.getElementById('petaPage'); if(!pp || pp.style.display==='none') return; if(Date.now()-_terakhirRefreshPetaLokasi<5000) return; _terakhirRefreshPetaLokasi=Date.now(); muatOnlinePeta(); }catch(e){} }
+function mulaiAutoLokasi(){ if(_timerAutoLokasi) return; _timerAutoLokasi=setInterval(function(){
+  if(!CURRENT_USER) return;
+  if(_gpsMatiSengaja) return; // user sengaja matikan GPS dari tombol header -> jangan ganggu
+  if(_gpsDitolak){ if(Date.now()-_terakhirCobaGPS>60000){ _terakhirCobaGPS=Date.now(); _gpsDitolak=false; hentikanLivePosisi(); mulaiLivePosisi(); } return; }
+  if(_watchId===null && !CURRENT_USER.lat){ mulaiLivePosisi(); return; }
+  if(_watchId!==null && CURRENT_USER.tKoord && Date.now()-CURRENT_USER.tKoord>30000){ updateKoordinat(); }
+}, 30000); }
+if(document.addEventListener){ document.addEventListener('visibilitychange', function(){ if(!document.hidden && CURRENT_USER && !_gpsMatiSengaja){ try{ mulaiLivePosisi(); segarkanPetaLokasiSaya(); }catch(e){} } }); }
 function fotoKunciBaca(){ try{ var raw=localStorage.getItem('party_foto_kunci'); if(!raw) return null; var k=JSON.parse(raw); if(k && k.foto && k.sampai && Date.now()<k.sampai) return k; if(k && k.sampai && Date.now()>=k.sampai) fotoKunciHapus(); }catch(e){} return null; }
 function fotoKunciSimpan(foto){ try{ localStorage.setItem('party_foto_kunci', JSON.stringify({foto:foto, sejak:Date.now(), sampai:Date.now()+24*60*60*1000})); }catch(e){} }
 function fotoKunciHapus(){ try{ localStorage.removeItem('party_foto_kunci'); }catch(e){} }
@@ -1907,10 +1877,9 @@ function tambahEmoji(e){ let inp=document.getElementById('chatInput'); if(inp) i
   document.addEventListener('click', bukaAudio);
   updateTombolNotif();
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ try{ loadChat(); cekInbox(); }catch(e){} } });
-  loadChat(); loadOnline(); publishOnline(); mulaiLivePosisi(); cekInbox(); cekBannerIklan();
+  loadChat(); loadOnline(); publishOnline(); mulaiLivePosisi(); mulaiAutoLokasi(); cekInbox(); cekBannerIklan();
   tampilHalaman('peta'); // tampilan pertama dibuka adalah peta (V17.4.46)
   setInterval(()=>{ loadChat(); loadOnline(); publishOnline(); cekKickFirebase(); cekInbox(); sinkronOnlineModal(); cekBannerIklan(); }, 3000);
 })();
-cekUpdateApp();
 </script><script>// SEO AUTO VIRAL (V17.4.49): putar kata viral ke meta keywords/description tiap hari, tanpa edit file.
 (function(){ var VIRAL_KATA=["Rute Terpesona Ancol","Promo Dufan","Tiket Dufan Murah","Liburan Ancol","Wisata Jakarta Viral","Review Dufan 2026","Jakarta Bird Land","Tiket Dufan TikTok","Dufan 2026","Wahana Dufan Tornado","Hysteria Dufan","Kora Kora Dufan","Istana Boneka Viral","Ancol Hari Ini","Weekend Ancol","Kuliner Ancol","Sunset Ancol","Pantai Ancol Sunset"]; try{ var d=new Date(); var putar=d.getFullYear()*372+d.getMonth()*31+d.getDate(); var ambil=[]; for(var i=0;i<6;i++){ ambil.push(VIRAL_KATA[(putar+i)%VIRAL_KATA.length]); } var kw=document.querySelector('meta[name="keywords"]'); if(kw) kw.content=kw.content+", "+ambil.join(", "); var desc=document.querySelector('meta[name="description"]'); if(desc && desc.content.indexOf("Viral:")<0) desc.content=desc.content+" Viral: "+ambil.join(", ")+"."; }catch(e){} })();</script></body></html>
