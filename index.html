@@ -1,3 +1,13 @@
+<!-- Party MAPS V17.4.72 — FIELD PENCARIAN PINDAH KE BAWAH — Turunan dari V17.4.71 — 3 Des 2026 — APP_VERSI V17.4.72; Field pencarian username/tempat (#cariBar) di halaman peta fullscreen pindah dari bawah header (top:120px) ke bawah layar (bottom:8px, gaya floating bar). Dropdown hasil pencarian (#hasilCariSemua) ikut dibalik membuka ke atas supaya tidak kepotong layar. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.71 — PETA FULLSCREEN + HALAMAN TEMPAT SENDIRI — Turunan dari V17.4.70 — 3 Des 2026 — APP_VERSI V17.4.71; Halaman peta selalu fullscreen saat dibuka (class peta-fullscreen ditambah di tampilHalaman peta), header tetap kelihatan di atas peta (z-index 300, peta mulai di bawah header 112px, cariBar di 120px), tombol keluar-fullscreen disembunyikan. Bagian Tempat (bar filter + hasil filter + situs terkait) pindah ke #tempatPage sendiri via pindahBagianTempat() saat pertama dibuka. Tombol header btnPribadi di halaman peta jadi Tempat (buka halaman Tempat), menggantikan Full Screen; di halaman lain tetap Pribadi. aturHeaderChat: header sembunyi hanya di halaman chat (peta+tempat tertutup). File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.70 — HALAMAN AUTO WINDOWS AUTO HP — Turunan dari V17.4.69 — 3 Des 2026 — APP_VERSI V17.4.70; Blok kunci-lebar-browser diganti auto-lebar-windows-hp: HP (<=768px) tetap app max 480px rata tengah; Windows/desktop (>768px) app melebar sampai 1280px rata tengah, #wrap chat 1100px, #petaMap lebih tinggi (100vh-260px, min 420px), judul header 22px, sidebar 260px, bubble chat max 65%. Otomatis dari lebar layar, jadi jendela Chrome Windows yang dikecilkan balik sendiri ke mode HP. Mode HP tidak diubah. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.69 — HEADER PETA + CHAT — Turunan dari V17.4.68 — 3 Des 2026 — APP_VERSI V17.4.69; Header: tombol GPS jadi Peta (klik -> peta terbang ke posisiku via lompatKeGPS, warna hijau tetap jadi indikator GPS nyala), tombol Rekreasi jadi Chat (klik -> buka halaman chat). perbaruiTombolGPS ikut ganti label jadi Peta + title baru. Dropdown Rekreasi tetap ada di kode tapi tidak lagi dibuka tombol (tutupDropdownLokasi tetap jalan saat pindah halaman). File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.68 — HEADER KEMBALI ATAS + FULLSCREEN CHROME — Turunan dari V17.4.67 — 3 Des 2026 — APP_VERSI V17.4.68; Header dikembalikan ke atas (hijau, judul + tombol teks, dropdown Rekreasi membuka ke bawah) — bar bawah toska + tombol bulat dihapus, span .ic/.tx dibuka lagi, JS label dikembalikan ke firstChild/textContent. Chrome diminta layar penuh saat dibuka (dicoba saat load + sentuhan/klik pertama karena Chrome butuh gestur) + meta mobile-web-app-capable. Pencarian username/tempat + fullscreen tetap ada. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.67 — CARI USERNAME + TEMPAT + FULLSCREEN — Turunan dari V17.4.66 — 3 Des 2026 — APP_VERSI V17.4.67; Pencarian jadi satu: input di atas peta cari username (dari KOORD online) dan tempat (dari PETA_TITIK), hasil terbagi 2 seksi USERNAME / TEMPAT; klik user -> lompat ke user / chat, klik tempat -> fokus ke tempat. Di mode fullscreen, bar pencarian dikecualikan dari aturan sembunyi dan melayang di atas peta (top 52px, di bawah tombol Keluar/Login). File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.66 — BAR BAWAH TOSKA — Turunan dari V17.4.65 — 3 Des 2026 — APP_VERSI V17.4.66; Bar bawah melayang tetap di bawah tengah, background berubah dari transparan jadi toska (#00A99D) bentuk pil (border-radius 28px) + bayangan. Tombol tetap bulat ikon saja, dropdown Rekreasi tetap membuka ke atas bar. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.65 — HEADER BAWAH MELAYANG IKON — Turunan dari V17.4.64 — 3 Des 2026 — APP_VERSI V17.4.65; Header jadi bar melayang horizontal di bawah tengah layar (background transparan, tidak mendorong konten). Tombol tetap bulat 44px ikon saja, judul tetap disembunyikan. Dropdown Rekreasi membuka ke atas bar (tengah). File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.64 — HEADER KIRI MELAYANG IKON — Turunan dari V17.4.63 — 3 Des 2026 — APP_VERSI V17.4.64; Header jadi toolbar melayang ramping di tengah sisi kiri peta (lebar 48px, background transparan, tidak mendorong konten). Judul disembunyikan, tombol jadi bulat 44px ikon saja (teks dibungkus span .tx yang disembunyikan, ikon di span .ic), badge Online/Pribadi jadi dot pojok tombol. JS pengubah label (Login/Logout, Pribadi/Full Screen) diubah untuk set span .ic saja. Dropdown Rekreasi tetap membuka ke kanan toolbar. File sebelumnya tidak diubah -->
+<!-- Party MAPS V17.4.63 — HEADER KIRI TRANSPARAN — Turunan dari V17.4.61/62 — 3 Des 2026 — APP_VERSI V17.4.63; Header pindah dari atas ke sisi kiri sebagai sidebar (absolute terhadap kolom app 480px, background transparan, teks gelap, tombol vertikal). Isi app geser ke kanan sebesar lebar sidebar. Dropdown Rekreasi membuka ke kanan sidebar. Saat header disembunyikan (peta fullscreen / halaman chat via class peta-fullscreen / chat-tanpa-header), padding kiri ikut hilang. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.62 — BAYAR LANCAR + QRIS GAMBAR — Turunan dari V17.4.61 — 3 Des 2026 — APP_VERSI V17.4.62; (1) Modal bayar QRIS menampilkan gambar QRIS dari kontrol (pengaturan.bayar.qris.gambar), fallback ke teks-URL lama. (2) Setelah kirim bukti bayar, app auto-cek status tiap 5 detik sampai 5 menit — begitu admin setujui, chat pribadi langsung terbuka tanpa ketuk Cek Status manual. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.61 — HEADER KETUTUP DI CHROME — Turunan dari V17.4.60 — 3 Des 2026 — APP_VERSI V17.4.61; (1) aturHeaderChat: header tidak lagi disembunyikan hanya karena chat pribadi masih aktif — header tampil lagi begitu halaman Peta dibuka, sembunyi hanya saat halaman Chat yang tampil. (2) Kartu Posisi Online digeser ke bawah tombol zoom peta (top 76px) supaya tidak menimpa tombol +/−. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.60 — TAUTAN INFORMASI VIRAL — Turunan dari V17.4.59 — 3 Des 2026 — APP_VERSI V17.4.60; baris Informasi Viral (Berita Viral Terbaru, Grid.ID) ditambah ke blok Situs Terkait, mengarah ke halaman tag viral grid.id/tag/viral. File sebelumnya tidak diubah -->
@@ -158,7 +168,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden} body{display:flex;flex-di
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-/* Tombol header 6 seragam — 30 Nov 2026 — Pribadi, Room, Online, Lokasi, Rekreasi, Login/Logout — 2 baris x 3 tombol */
+/* Tombol header 6 seragam — 30 Nov 2026 — Pribadi, Room, Online, Peta, Chat, Login/Logout — 2 baris x 3 tombol */
 #btnPribadi,#btnRoom,#btnOnline,#btnGPS,#btnToggleRekreasi,#btnLogout{flex:1 1 30%;min-width:0;height:25px;padding:0 2.5px;font-size:11.25px;white-space:nowrap;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 #tabChat,#tabPeta{flex:1 1 0;min-width:0;height:36px;padding:0 8px;font-size:12px;white-space:nowrap;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 #onlineCountHeader.miniBadge{display:inline-flex;align-items:center;justify-content:center;min-width:12px;height:12px;padding:0 3px;margin-left:2px;border-radius:7px;background:rgba(255,255,255,.85);font-size:8px;font-weight:800;color:#333}
@@ -172,21 +182,29 @@ html,body{width:100%;max-width:100%;overflow-x:hidden} body{display:flex;flex-di
 #petaMap{position:sticky;z-index:1}
 .pinIconPeta{background:none;border:none}.pinIconPeta span{font-size:26px;line-height:30px;display:block;text-align:center;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 .leaflet-container{touch-action:pan-y}
-#petaPage{flex:1 1 auto;height:calc(100vh - 118px);height:calc(100dvh - 118px);overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-body.peta-fullscreen header, body.peta-fullscreen #tabBar, body.peta-fullscreen #bannerIklan{ display:none !important; }
-body.peta-fullscreen #petaPage{ position:fixed !important; inset:0 !important; z-index:200 !important; padding:0 !important; background:#fff; }
-body.peta-fullscreen #petaPage > div:not(#petaMap){ display:none !important; }
-body.peta-fullscreen #petaMap{ height:100vh !important; height:100dvh !important; border-radius:0 !important; border:none !important; }
-body.peta-fullscreen #btnKeluarFullPeta{ display:block !important; } #btnLoginPeta{ display:none; } body.peta-fullscreen #btnLoginPeta.tampil{ display:inline-flex !important; } body.chat-tanpa-header header{ display:none !important; }
+#petaPage{flex:1 1 auto;height:calc(100vh - 118px);height:calc(100dvh - 118px);overflow-y:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch} #tempatPage{flex:1 1 auto;overflow-y:auto;min-height:0}
+body.peta-fullscreen #tabBar, body.peta-fullscreen #bannerIklan{ display:none !important; }body.peta-fullscreen header{ z-index:300 !important; }
+body.peta-fullscreen #petaPage{ position:fixed !important; top:112px !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:200 !important; padding:0 !important; background:#fff; }
+body.peta-fullscreen #petaPage > div:not(#petaMap):not(#cariBar){ display:none !important; }body.peta-fullscreen #cariBar{ display:block !important; position:fixed !important; top:auto !important; bottom:8px; }body.peta-fullscreen #hasilCariSemua{ top:auto !important; bottom:calc(100% + 6px) !important; } left:8px; right:8px; z-index:300 !important; margin:0 !important; }body.peta-fullscreen #cariBar input{ box-shadow:0 4px 14px rgba(0,0,0,.25); }
+body.peta-fullscreen #petaMap{ height:calc(100vh - 112px) !important; height:calc(100dvh - 112px) !important; border-radius:0 !important; border:none !important; }
+body.peta-fullscreen #btnKeluarFullPeta{ display:none !important; } #btnLoginPeta{ display:none; } body.peta-fullscreen #btnLoginPeta.tampil{ display:inline-flex !important; } body.chat-tanpa-header header{ display:none !important; }
 </style>
-<style id="kunci-lebar-browser">
-/* KUNCI LUAS BROWSER V17.4.52 — layout app max 480px, rata tengah. */
+<style id="auto-lebar-windows-hp">
+/* AUTO LEBAR V17.4.70 — HP (<=768px): app max 480px rata tengah. Windows/desktop (>768px): app melebar sampai 1280px rata tengah, peta lebih tinggi, chat lebih lebar. Otomatis dari lebar layar. */
 html{background:#f6efe6}
 body{max-width:480px !important;margin-left:auto !important;margin-right:auto !important}
+@media (min-width:769px){
+  body{max-width:1280px !important}
+  #wrap{max-width:1100px !important}
+  #petaMap{height:calc(100vh - 260px) !important;height:calc(100dvh - 260px) !important;min-height:420px !important}
+  header h1{font-size:22px}
+  #side{width:260px}
+  .buble{max-width:65%}
+}
 </style>
 </head><body><noscript><div><h1>Party Maps - Peta Ancol, Dufan, Sea World & Wisata Jakarta</h1><p>Party Maps adalah peta wisata Ancol dan Jabodetabek: Dunia Fantasi (Dufan), Sea World Ancol, Ocean Dream Samudra, Ecopark Ancol, Pantai Ancol, Jakarta Bird Land, Atlantis Water Adventures dan Symphony of the Sea. Cari wahana Dufan seperti Tornado, Hysteria, Kora-Kora, Istana Boneka, Bianglala, Arung Jeram, Niagara-Gara dan Ice Age, lihat Rute Terpesona Ancol dan promo Dufan, lalu ngobrol di chat room dan cari teman online.</p></div></noscript>
 <header><div><h1>💬 Party Maps - Chat Room</h1><small style="display:none">Global Room • <span id="modeBadge" class="badge lokal">Mode Lokal</span></small></div>
-<div style="display:flex;gap:2px;flex-wrap:wrap;width:100%"><button class="btn bPutih" id="btnUrl" onclick="aturUrlFirebase()" title="Atur URL Firebase" style="display:none">🔗</button><button class="btn bPutih" id="btnPribadi" onclick="bukaOnline()" title="Chat pribadi">💬 Pribadi<span id="privBadge" style="display:none">0</span></button><button class="btn bPutih" id="btnRoom" onclick="tampilHalaman('chat');bukaRuangPribadi()" title="Ruang chat pribadi yang sedang berjalan">👥 Pribadi</button><button class="btn bKuning" id="btnOnline" onclick="bukaOnline()" title="Yang online">🟢 Online <span id="onlineCountHeader" class="miniBadge">0</span></button><button class="btn bPutih" id="btnGPS" onclick="toggleGPS()" title="GPS mati — ketuk untuk menyalakan" style="opacity:.45">📍 GPS</button><button class="btn bPutih" id="btnToggleRekreasi" onclick="toggleRekreasi()" title="Tampilkan / sembunyikan lokasi tempat rekreasi">🎡 Rekreasi</button><button class="btn bPutih" id="btnLogout" onclick="klikLoginLogout()">🔑 Login</button></div><div id="dropdownLokasi" style="display:none;position:absolute;top:100%;left:8px;right:8px;z-index:60;background:#fff;color:#333;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:70vh;overflow-y:auto;padding:10px 12px">
+<div style="display:flex;gap:2px;flex-wrap:wrap;width:100%"><button class="btn bPutih" id="btnUrl" onclick="aturUrlFirebase()" title="Atur URL Firebase" style="display:none">🔗</button><button class="btn bPutih" id="btnPribadi" onclick="bukaOnline()" title="Chat pribadi">💬 Pribadi<span id="privBadge" style="display:none">0</span></button><button class="btn bPutih" id="btnRoom" onclick="tampilHalaman('chat');bukaRuangPribadi()" title="Ruang chat pribadi yang sedang berjalan">👥 Pribadi</button><button class="btn bKuning" id="btnOnline" onclick="bukaOnline()" title="Yang online">🟢 Online <span id="onlineCountHeader" class="miniBadge">0</span></button><button class="btn bPutih" id="btnGPS" onclick="klikPeta()" title="Lihat posisiku di peta" style="opacity:.45">📍 Peta</button><button class="btn bPutih" id="btnToggleRekreasi" onclick="tampilHalaman('chat')" title="Buka chat">💬 Chat</button><button class="btn bPutih" id="btnLogout" onclick="klikLoginLogout()">🔑 Login</button></div><div id="dropdownLokasi" style="display:none;position:absolute;top:100%;left:8px;right:8px;z-index:60;background:#fff;color:#333;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:70vh;overflow-y:auto;padding:10px 12px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>🎡 Rekreasi</b><button class="btn bAbu" onclick="tutupDropdownLokasi()" style="padding:4px 10px;font-size:12px">✖ Tutup</button></div>
   <div style="font-size:12px;color:#777;margin-bottom:8px">Pilih kota / kategori — info-nya otomatis tampil di bawah peta.</div>
   <div id="listRekreasi"></div>
@@ -213,7 +231,7 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
   <button class="btn bKuning" style="padding:6px 10px;font-size:12px;border-radius:20px" onclick="kirimLokasiCepat()">📍 Share lokasiku</button>
 </div><div id="inputBar"><button class="btn bAbu" id="btnEmoji" onclick="toggleEmoji()">😊</button><input id="chatInput" placeholder="Tulis pesan... (max 200 huruf)" maxlength="200" onkeydown="if(event.key==='Enter')kirimChat()"><button class="btn bPutih" id="btnFoto" onclick="ambilFoto()" style="display:none" title="Kirim foto">📷</button><button class="btn bOren" id="btnKirim" onclick="kirimChat()">Kirim ➤</button></div><input type="file" id="inputFoto" accept="image/*" capture="environment" style="display:none" onchange="kirimFoto(this)"></div>
 </div>
-<div id="petaPage" style="display:none;padding:10px 12px"><button id="btnKeluarFullPeta" class="btn bAbu" onclick="toggleFullScreenPeta()" style="display:none;position:absolute;top:10px;right:10px;z-index:1500">✖ Keluar Full Screen</button><button id="btnLoginPeta" class="btn bOren" onclick="bukaLogin()" style="display:none;position:absolute;top:10px;left:10px;z-index:1500">🔑 Login</button><button id="btnHapusRute" class="btn bAbu" onclick="hapusRutePeta()" style="display:none;position:absolute;top:44px;right:10px;z-index:1500">✖ Hapus Rute</button>
+<div id="petaPage" style="display:none;padding:10px 12px"><div id="cariBar" style="position:relative;margin-bottom:6px"><input id="inputCariSemua" placeholder="🔍 Cari username / tempat..." oninput="cariSemua()" style="width:100%;padding:10px 34px 10px 12px;border:1px solid #ffe0b2;border-radius:12px;font-size:14px;background:#fff;color:#3e2723"><button onclick="tutupHasilCari()" title="Bersihkan pencarian" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:14px;cursor:pointer;color:#888">✖</button><div id="hasilCariSemua" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:400;background:#fff;border:1px solid #ffe0b2;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:55vh;overflow-y:auto;padding:8px;margin-top:4px"></div></div><button id="btnKeluarFullPeta" class="btn bAbu" onclick="toggleFullScreenPeta()" style="display:none;position:absolute;top:10px;right:10px;z-index:1500">✖ Keluar Full Screen</button><button id="btnLoginPeta" class="btn bOren" onclick="bukaLogin()" style="display:none;position:absolute;top:10px;left:10px;z-index:1500">🔑 Login</button><button id="btnHapusRute" class="btn bAbu" onclick="hapusRutePeta()" style="display:none;position:absolute;top:44px;right:10px;z-index:1500">✖ Hapus Rute</button>
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;align-items:center">
     <span style="font-size:11.25px;font-weight:800;color:#5d4037">🗺️ Tampilan:</span>
     <select id="pilihModePeta" onchange="gantiModePeta(this.value)" style="height:25px;padding:0 4px;font-size:11.25px;border:1px solid #ffe0b2;border-radius:8px;background:#fff;color:#5d4037;font-weight:700"><option value="m">🗺️ Jalan</option><option value="s">🛰️ Satelit</option><option value="y">🌍 Hybrid</option><option value="p">⛰️ Terrain</option></select>
@@ -221,7 +239,7 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
   <div id="petaMap"  style="height:calc(50vh - 130px);height:calc(50dvh - 130px);min-height:200px;border-radius:12px;border:1px solid #eee;z-index:0"></div>
   <div style="font-size:12px;color:#888;margin:8px 0 4px">🟢 = user online &nbsp; 🔵 = kamu &nbsp; Ketuk pin untuk lihat jadwal acara</div>
   
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+  <div id="barFilterTempat" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
     <button class="btn bPutih" id="fbtn_semua" onclick="setF('Semua',this)">🌐 Semua</button>
     <button class="btn bPutih" id="fbtn_acara" onclick="setF('Acara',this)">🎤 Acara</button>
     <button class="btn bPutih" id="fbtn_panggung" onclick="setF('Panggung',this)">🎪 Panggung</button>
@@ -246,6 +264,7 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
     <a href="https://www.grid.id/tag/viral" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:#3e2723;padding:7px 2px"><span>🔥 Informasi Viral — Berita Viral Terbaru</span><span style="color:#1e7a2e;font-weight:800">grid.id ›</span></a>
   </div>
 </div>
+<div id="tempatPage" style="display:none;padding:10px 12px"></div>
 <div id="gpsModal" class="modal"><div class="boxM" style="text-align:center"><b>📍 GPS Menyala?</b><div id="gpsModalTeks" style="font-size:13px;color:#5d4037;margin:8px 0 14px"></div><div id="gpsModalError" style="display:none;font-size:12px;color:#c62828;margin-bottom:10px"></div><button class="btn bOren" style="width:100%;margin-bottom:8px" onclick="lompatKeGPS()">✅ Ya, GPS Menyala — Lompat ke Lokasiku</button><button class="btn bPutih" style="width:100%" onclick="tutupGpsModal()">Nanti</button></div></div>
 <div id="loginModal" class="modal" onclick="if(event.target===this)tutupLogin()"><div class="boxM"><b>🔐 Login Chat Room</b><div style="font-size:12px;color:#5d4037">Namamu tampil di chat & list online</div>
 <input id="loginNama" placeholder="Nama kamu" oninput="cekAdminInput()"><p id="loginNamaKunci" style="display:none;color:#b71c1c;font-size:11px;margin:2px 0 6px"></p><input id="loginPass" type="password" placeholder="Password admin" style="display:none">
@@ -487,12 +506,13 @@ function lompatKeGPS(){
 // ===== Tombol GPS di header (V17.4.28): hijau = GPS menyala, padam = GPS mati =====
 var _gpsDariHeader=false;
 function gpsNyala(){ return (_watchId!==null && !_gpsDitolak); }
+function klikPeta(){ if(!CURRENT_USER){ bukaLogin(); return; } try{ lompatKeGPS(); }catch(e){} }
 function perbaruiTombolGPS(){
   var b=document.getElementById('btnGPS'); if(!b) return;
   var nyala=gpsNyala();
-  b.textContent='📍 GPS';
-  if(nyala){ b.style.background='#22a355'; b.style.color='#fff'; b.style.opacity='1'; b.title='GPS menyala — ketuk untuk mematikan'; }
-  else { b.style.background=''; b.style.color=''; b.style.opacity='.45'; b.title='GPS mati — ketuk untuk menyalakan'; }
+  b.textContent='📍 Peta';
+  if(nyala){ b.style.background='#22a355'; b.style.color='#fff'; b.style.opacity='1'; b.title='GPS menyala — ketuk untuk lihat posisiku di peta'; }
+  else { b.style.background=''; b.style.color=''; b.style.opacity='.45'; b.title='GPS mati — ketuk untuk lihat posisiku di peta'; }
 }
 function toggleGPS(){
   if(!CURRENT_USER){ alert('Login dulu untuk menyalakan GPS.'); bukaLogin(); return; }
@@ -516,6 +536,40 @@ function cariUser(){
     return '<div style="background:#fff;border:1px solid #ffe0b2;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px">'+(foto?'<img src="'+foto+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover">':'<div class="avatar">'+esc(n.charAt(0).toUpperCase())+'</div>')+'<div style="flex:1;min-width:0"><b>'+esc(n)+'</b><div style="font-size:11px;color:#888">🟢 Online'+jarak+'</div></div><button class="btn bOren" data-n="'+esc(n)+'" onclick="bukaPrivate(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">💬 Chat</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="lompatKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">📍 Peta</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="tampilkanRuteKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">🛣️ Rute</button></div>';
   }).join('');
 }
+
+function cariSemua(){
+  var inp=document.getElementById('inputCariSemua');
+  var box=document.getElementById('hasilCariSemua');
+  if(!inp||!box) return;
+  var q=(inp.value||'').trim().toLowerCase();
+  if(!q){ box.style.display='none'; box.innerHTML=''; return; }
+  var saya=(CURRENT_USER||{}).nama||'';
+  var users=Object.keys(KOORD||{}).filter(function(n){ return n.toLowerCase().indexOf(q)!==-1 && n!==saya; });
+  var tempat=[];
+  (PETA_TITIK||[]).forEach(function(p,i){ if(p&&p.nama&&String(p.nama).toLowerCase().indexOf(q)!==-1) tempat.push({p:p,i:i}); });
+  if(!users.length && !tempat.length){ box.innerHTML='<div style="font-size:12px;color:#888;padding:6px">Tidak ketemu username / tempat "'+esc(q)+'".</div>'; box.style.display='block'; return; }
+  var s='';
+  if(users.length){
+    s+='<div style="font-size:11px;font-weight:800;color:#5d4037;padding:4px 6px">👤 USERNAME</div>';
+    s+=users.slice(0,8).map(function(n){
+      var u=KOORD[n]||{};
+      var jarak=(CURRENT_USER&&CURRENT_USER.lat&&u.lat)?(' • 📍 '+formatJarak(jarakKm(CURRENT_USER.lat,CURRENT_USER.lng,u.lat,u.lng))):'';
+      var foto=u.foto||'';
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px">'+(foto?'<img src="'+foto+'" style="width:32px;height:32px;border-radius:50%;object-fit:cover">':'<div class="avatar">'+esc(n.charAt(0).toUpperCase())+'</div>')+'<div style="flex:1;min-width:0"><b>'+esc(n)+'</b><div style="font-size:11px;color:#888">🟢 Online'+jarak+'</div></div><button class="btn bPutih" data-n="'+esc(n)+'" onclick="pilihHasilCariUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">📍 Lihat</button><button class="btn bOren" data-n="'+esc(n)+'" onclick="pilihHasilCariChat(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">💬 Chat</button></div>';
+    }).join('');
+  }
+  if(tempat.length){
+    s+='<div style="font-size:11px;font-weight:800;color:#5d4037;padding:4px 6px;margin-top:4px">📍 TEMPAT</div>';
+    s+=tempat.slice(0,8).map(function(t){
+      return '<div style="display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px"><div style="flex:1;min-width:0"><b>'+esc(t.p.nama)+'</b></div><button class="btn bPutih" onclick="pilihHasilCariTempat('+t.i+')" style="padding:6px 10px;font-size:12px">📍 Lihat</button></div>';
+    }).join('');
+  }
+  box.innerHTML=s; box.style.display='block';
+}
+function pilihHasilCariUser(nama){ tutupHasilCari(); lompatKeUser(nama); }
+function pilihHasilCariChat(nama){ tutupHasilCari(); bukaPrivate(nama); }
+function pilihHasilCariTempat(idx){ tutupHasilCari(); tampilHalaman('peta'); setTimeout(function(){ try{ initPeta(); }catch(e){} try{ fokusPetaIdx(idx); }catch(e2){} }, 300); }
+function tutupHasilCari(){ var box=document.getElementById('hasilCariSemua'); var inp=document.getElementById('inputCariSemua'); if(box){ box.style.display='none'; box.innerHTML=''; } if(inp) inp.value=''; }
 function lompatKeUser(nama){
   var u=(KOORD||{})[nama];
   if(!u||!u.lat){ alert('Lokasi '+nama+' belum ada — suruh dia nyalakan GPS.'); return; }
@@ -539,6 +593,17 @@ async function cekKickFirebase(){
     else { hapusKickSendiri(CURRENT_USER.nama); } // catatan kick lama, bersihkan
   }catch(e){}
 }
+// ===== Fullscreen Chrome saat dibuka (V17.4.68): Chrome hanya izinkan fullscreen dari gestur, jadi coba saat load + sentuhan/klik pertama =====
+function mintaLayarPenuhChrome(){
+  try{
+    if(document.fullscreenElement) return;
+    var el=document.documentElement;
+    if(el.requestFullscreen){ el.requestFullscreen().catch(function(){}); }
+    else if(el.webkitRequestFullscreen){ el.webkitRequestFullscreen(); }
+  }catch(e){}
+}
+try{ mintaLayarPenuhChrome(); }catch(e){}
+document.addEventListener('pointerdown', function _fsSekali(){ mintaLayarPenuhChrome(); }, {once:true});
 function klikLoginLogout(){
   if(CURRENT_USER){ doLogout(); } else { bukaLogin(); }
 }
@@ -1443,7 +1508,7 @@ function aturMapNempel(){
   m.style.top=pad+'px';
 }
 if(window.addEventListener){ window.addEventListener('resize', aturMapNempel); window.addEventListener('orientationchange', aturMapNempel); }
-var APP_VERSI='V17.4.62';
+var APP_VERSI='V17.4.72';
 var _bannerIklanLink='', _bannerIklanTerakhir='', _bannerIklanTutup=false;
 function tutupBannerIklan(){ _bannerIklanTutup=true; let b=document.getElementById('bannerIklan'); if(b) b.style.display='none'; }
 function bukaBannerIklan(){ if(_bannerIklanLink) window.open(_bannerIklanLink,'_blank'); }
@@ -1469,7 +1534,7 @@ function terapkanTombolHeaderPeta(){
   var btn=document.getElementById('btnPribadi'); if(!btn) return;
   var pp=document.getElementById('petaPage');
   var diPeta=pp && pp.style.display!=='none';
-  if(diPeta){ btn.onclick=toggleFullScreenPeta; btn.title='Tampilkan peta penuh'; if(btn.firstChild) btn.firstChild.nodeValue=_petaFullscreen?'✖ Keluar Full Screen':'⛶ Full Screen'; }
+  if(diPeta){ btn.onclick=function(){ tampilHalaman('tempat'); }; btn.title='Lihat daftar tempat'; if(btn.firstChild) btn.firstChild.nodeValue='🎡 Tempat'; }
   else { btn.onclick=bukaOnline; btn.title='Chat pribadi'; if(btn.firstChild) btn.firstChild.nodeValue='💬 Pribadi'; }
 }
 function toggleFullScreenPeta(){
@@ -1479,12 +1544,13 @@ function toggleFullScreenPeta(){
   terapkanTombolHeaderPeta();
   setTimeout(function(){ if(_petaMap) _petaMap.invalidateSize(); }, 60);
 }
-function aturHeaderChat(){ var pp=document.getElementById('petaPage'); var diChat=pp && pp.style.display==='none'; document.body.classList.toggle('chat-tanpa-header', !!diChat); }
+function aturHeaderChat(){ var pp=document.getElementById('petaPage'); var tp=document.getElementById('tempatPage'); var diChat=(pp && pp.style.display==='none') && (!tp || tp.style.display==='none'); document.body.classList.toggle('chat-tanpa-header', !!diChat); }
+function pindahBagianTempat(){ var t=document.getElementById('tempatPage'); if(!t || t.dataset.pindah) return; ['barFilterTempat','hasilFilterBawah','situsTerkait'].forEach(function(id){ var el=document.getElementById(id); if(el) t.appendChild(el); }); t.dataset.pindah='1'; }
 async function tampilHalaman(nama){
   tutupDropdownLokasi();
   if(nama!=='peta' && _petaFullscreen){ _petaFullscreen=false; document.body.classList.remove('peta-fullscreen'); }
   if(nama==='peta'){ try{ aturMapNempel(); }catch(e){} }
-  let chat=document.getElementById('wrap'); let bar=document.getElementById('roomBar'); let peta=document.getElementById('petaPage');
+  let chat=document.getElementById('wrap'); let bar=document.getElementById('roomBar'); let peta=document.getElementById('petaPage'); let tempat=document.getElementById('tempatPage');
   let tC=document.getElementById('tabChat'); let tP=document.getElementById('tabPeta');
   if(tC) tC.className='btn '+(nama==='chat'?'bOren':'bPutih');
   if(tP) tP.className='btn '+(nama==='peta'?'bOren':'bPutih');
@@ -1492,6 +1558,8 @@ async function tampilHalaman(nama){
     if(chat) chat.style.display='none';
     if(bar) bar.style.display='none';
     if(peta) peta.style.display='block';
+    if(tempat) tempat.style.display='none';
+    document.body.classList.add('peta-fullscreen'); _petaFullscreen=true;
     await muatTempatPeta();
     if(!FB_ON) muatHargaCache();
     sinkronHargaOtomatis(false);
@@ -1510,10 +1578,20 @@ async function tampilHalaman(nama){
       sinkronHargaOtomatis(false);
       try{ gambarMarkerPeta(_filterKat); renderFilterBawah(); renderRekreasi(); }catch(e){}
     }, 5*60*1000);
+  } else if(nama==='tempat'){
+    if(chat) chat.style.display='none';
+    if(bar) bar.style.display='none';
+    if(peta) peta.style.display='none';
+    if(tempat) tempat.style.display='block';
+    pindahBagianTempat();
+    try{ renderFilterBawah(); }catch(e){}
+    if(_petaInterval){ clearInterval(_petaInterval); _petaInterval=null; }
+    if(_hargaInterval){ clearInterval(_hargaInterval); _hargaInterval=null; }
   } else {
     if(chat) chat.style.display='';
     if(bar) bar.style.display='';
     if(peta) peta.style.display='none';
+    if(tempat) tempat.style.display='none';
     if(_petaInterval){ clearInterval(_petaInterval); _petaInterval=null; }
     if(_hargaInterval){ clearInterval(_hargaInterval); _hargaInterval=null; }
   }
