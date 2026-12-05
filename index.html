@@ -1,3 +1,4 @@
+<!-- Party MAPS V17.4.97 — PETA ANIMASI SEMUA + HALAMAN ONLINE + PROFIL USER — Turunan dari V17.4.96 — 5 Des 2026 — APP_VERSI V17.4.97; (1) Peta: semua titik user kini animasi bergerak sesuai gender (kartun pria/wanita) — foto tidak lagi dipakai sebagai marker di peta utama, popup peta, maupun peta mini chat pribadi; foto hanya tampil di profil user. (2) Tombol header Online kini membuka halaman baru onlinePage (daftar user online + tombol Refresh + kembali ke peta); tombol Pribadi tidak berubah (tetap modal lama). (3) Klik user online (di halaman Online, modal lama, maupun hasil cari user) kini membuka profil: foto besar (atau kartun kalau tanpa foto), nama, gender, kota, status, koordinat + tombol Chat (chat pribadi) dan Rute. Daftar online memakai data yang sama dengan loadOnline (online = update < 2 menit). File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.96 — MARKER SAYA LIVE IKUT BERGERAK — Turunan dari V17.4.95 — 5 Des 2026 — APP_VERSI V17.4.96; Marker "Kamu" dulu dihancurkan + dibuat ulang tiap refresh 10 detik (clearLayers) dan posisinya baru diperbarui lewat throttle 15 detik / 5 detik, jadi kelihatan lompat-lompat. Sekarang marker "Kamu" persistent (disimpan di _markerSaya, di luar layer yang di-clear tiap refresh) dan digerakkan langsung di setiap update GPS watchPosition via gerakkanMarkerSaya, dengan CSS .markerSaya transition transform .9s linear sehingga marker MELUNCUR mengikuti langkah, bukan lompat. Ikon marker saya dibuat stabil (kartun + label "Kamu" tanpa koordinat yang berubah-ubah) supaya elemennya tidak diganti dan transisinya tidak terputus; koordinat tetap ada di popup. Marker saya dihapus saat logout. Marker user lain tidak diubah. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.95 — MARKER WANITA GAMBAR ASLI — Turunan dari V17.4.94 — 3 Des 2026 — APP_VERSI V17.4.95; Marker wanita tidak lagi SVG gambar tangan: diganti gambar animasi wanita hasil generate dari gambar acuan anak laki-laki (gaya kartun + pose jalan sama persis: rambut panjang hitam, atasan pink, rok ungu, sepatu pink), dipotong transparan (PNG alpha, tanpa latar) dan ditanam base64 di file supaya single HTML tetap offline. Class animasi orangJalan (goyang badan) tetap dipakai, jadi marker wanita ikut bergerak. Marker pria tetap SVG seperti sebelumnya. File sebelumnya tidak diubah -->
 <!-- Party MAPS V17.4.94 — GENDER LOGIN + ANIMASI WANITA — Turunan dari V17.4.93 — 3 Des 2026 — APP_VERSI V17.4.94; (1) Login tambah dropdown Gender: Pria / Wanita, tersimpan di CURRENT_USER + localStorage + dikirim ke Firebase via publishOnline + KOORD (mode offline), dan ter-preselect saat buka login lagi. (2) Kartun wanita baru SVG_ORANG_JALAN_WANITA: rambut panjang + pita pink, atasan pink, rok ungu, sepatu pink — animasi jalan sama persis dengan kartun pria (goyang badan + ayun tangan-kaki). (3) Semua titik user bergerak: kamu = kartun sesuai gender; user lain tanpa foto = kartun sesuai gender (titik merah statis tidak dipakai lagi di peta); user lain berfoto = foto tetap dipakai tapi ditambah animasi fotoJalan (goyang naik-turun + oleng kiri-kanan seperti melangkah). Berlaku di peta utama + peta mini chat pribadi. User lama yang belum login ulang default kartun pria sampai login lagi + pilih gender. File sebelumnya tidak diubah -->
@@ -240,7 +241,7 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
 </style>
 </head><body><noscript><div><h1>Party Maps - Peta Ancol, Dufan, Sea World & Wisata Jakarta</h1><p>Party Maps adalah peta wisata Ancol dan Jabodetabek: Dunia Fantasi (Dufan), Sea World Ancol, Ocean Dream Samudra, Ecopark Ancol, Pantai Ancol, Jakarta Bird Land, Atlantis Water Adventures dan Symphony of the Sea. Cari wahana Dufan seperti Tornado, Hysteria, Kora-Kora, Istana Boneka, Bianglala, Arung Jeram, Niagara-Gara dan Ice Age, lihat Rute Terpesona Ancol dan promo Dufan, lalu ngobrol di chat room dan cari teman online.</p></div></noscript>
 <header><div><h1>💬 Party Maps - Chat Room</h1><small style="display:none">Global Room • <span id="modeBadge" class="badge lokal">Mode Lokal</span></small></div>
-<div style="display:flex;gap:2px;flex-wrap:wrap;width:100%"><button class="btn bPutih" id="btnUrl" onclick="aturUrlFirebase()" title="Atur URL Firebase" style="display:none">🔗</button><button class="btn bPutih" id="btnPribadi" onclick="bukaOnline()" title="Chat pribadi">💬 Pribadi<span id="privBadge" style="display:none">0</span></button><button class="btn bPutih" id="btnRoom" onclick="tampilHalaman('chat');bukaRuangPribadi()" title="Ruang chat pribadi yang sedang berjalan">👥 Pribadi</button><button class="btn bKuning" id="btnOnline" onclick="bukaOnline()" title="Yang online">🟢 Online <span id="onlineCountHeader" class="miniBadge">0</span></button><button class="btn bPutih" id="btnGPS" onclick="klikPeta()" title="Lihat posisiku di peta" style="opacity:.45">📍 Peta</button><button class="btn bPutih" id="btnToggleRekreasi" onclick="tampilHalaman('chat')" title="Buka chat">💬 Chat</button><button class="btn bPutih" id="btnLogout" onclick="klikLoginLogout()">🔑 Login</button></div><div id="dropdownLokasi" style="display:none;position:absolute;top:100%;left:8px;right:8px;z-index:60;background:#fff;color:#333;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:70vh;overflow-y:auto;padding:10px 12px">
+<div style="display:flex;gap:2px;flex-wrap:wrap;width:100%"><button class="btn bPutih" id="btnUrl" onclick="aturUrlFirebase()" title="Atur URL Firebase" style="display:none">🔗</button><button class="btn bPutih" id="btnPribadi" onclick="bukaOnline()" title="Chat pribadi">💬 Pribadi<span id="privBadge" style="display:none">0</span></button><button class="btn bPutih" id="btnRoom" onclick="tampilHalaman('chat');bukaRuangPribadi()" title="Ruang chat pribadi yang sedang berjalan">👥 Pribadi</button><button class="btn bKuning" id="btnOnline" onclick="tampilHalaman('online')" title="Yang online">🟢 Online <span id="onlineCountHeader" class="miniBadge">0</span></button><button class="btn bPutih" id="btnGPS" onclick="klikPeta()" title="Lihat posisiku di peta" style="opacity:.45">📍 Peta</button><button class="btn bPutih" id="btnToggleRekreasi" onclick="tampilHalaman('chat')" title="Buka chat">💬 Chat</button><button class="btn bPutih" id="btnLogout" onclick="klikLoginLogout()">🔑 Login</button></div><div id="dropdownLokasi" style="display:none;position:absolute;top:100%;left:8px;right:8px;z-index:60;background:#fff;color:#333;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-height:70vh;overflow-y:auto;padding:10px 12px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px"><b>🎡 Rekreasi</b><button class="btn bAbu" onclick="tutupDropdownLokasi()" style="padding:4px 10px;font-size:12px">✖ Tutup</button></div>
   <div style="font-size:12px;color:#777;margin-bottom:8px">Pilih kota / kategori — info-nya otomatis tampil di bawah peta.</div>
   <div id="listRekreasi"></div>
@@ -301,7 +302,7 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
     <a href="https://www.grid.id/tag/viral" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:#3e2723;padding:7px 2px"><span>🔥 Informasi Viral — Berita Viral Terbaru</span><span style="color:#1e7a2e;font-weight:800">grid.id ›</span></a>
   </div>
 </div>
-<div id="tempatPage" style="display:none;padding:10px 12px"></div>
+<div id="tempatPage" style="display:none;padding:10px 12px"></div><div id="onlinePage" style="display:none;padding:10px 12px"><button class="btn bPutih" onclick="tampilHalaman('peta')" style="margin-bottom:8px">← Kembali ke Peta</button><div style="display:flex;align-items:center;gap:8px"><b style="font-size:16px">🟢 User Online</b><span id="onlinePageCount" style="font-size:13px;color:#666"></span><button class="btn bPutih" onclick="renderOnlinePage()" style="padding:6px 10px;font-size:12px;margin-left:auto">🔄 Refresh</button></div><div style="font-size:12px;color:#777">Ketuk user untuk lihat profilnya</div><div id="onlinePageList" style="margin-top:10px"></div></div>
 <div id="gpsModal" class="modal"><div class="boxM" style="text-align:center"><b>📍 GPS Menyala?</b><div id="gpsModalTeks" style="font-size:13px;color:#5d4037;margin:8px 0 14px"></div><div id="gpsModalError" style="display:none;font-size:12px;color:#c62828;margin-bottom:10px"></div><button class="btn bOren" style="width:100%;margin-bottom:8px" onclick="lompatKeGPS()">✅ Ya, GPS Menyala — Lompat ke Lokasiku</button><button class="btn bPutih" style="width:100%" onclick="tutupGpsModal()">Nanti</button></div></div>
 <div id="loginModal" class="modal" onclick="if(event.target===this)tutupLogin()"><div class="boxM"><b>🔐 Login Chat Room</b><div style="font-size:12px;color:#5d4037">Namamu tampil di chat & list online</div>
 <input id="loginNama" placeholder="Nama kamu" oninput="cekAdminInput()"><p id="loginNamaKunci" style="display:none;color:#b71c1c;font-size:11px;margin:2px 0 6px"></p><input id="loginPass" type="password" placeholder="Password admin" style="display:none">
@@ -309,10 +310,10 @@ body{max-width:480px !important;margin-left:auto !important;margin-right:auto !i
 <label style="font-size:12px;font-weight:800">Status kamu:</label><select id="loginStatus"><option value="Cari informasi">Cari informasi</option><option value="Cari teman pria">Cari teman pria</option><option value="Cari teman wanita">Cari teman wanita</option></select> <label style="font-size:12px;font-weight:800">Gender kamu:</label><select id="loginGender"><option value="Pria">👦 Pria</option><option value="Wanita">👧 Wanita</option></select>
 <div style="margin-top:8px;text-align:center"><img id="loginFotoPreview" style="width:90px;height:90px;border-radius:50%;object-fit:cover;display:none;border:3px solid #ff8c00"><div><button class="btn bPutih" type="button" id="btnAmbilFotoLogin" onclick="ambilFotoLogin()" style="width:100%">📷 Ambil Foto (Opsional)</button></div><div style="font-size:11px;color:#999">Foto wajahmu tampil di peta & list online</div></div><input type="file" id="inputFotoLogin" accept="image/*" capture="user" style="display:none" onchange="simpanFotoLogin(this)"><button class="btn bOren" style="width:100%;margin-top:8px" onclick="doLogin()">Masuk Chat Room</button><button class="btn bAbu" style="width:100%;margin-top:6px" onclick="tutupLogin()">Batal</button>
 <div style="font-size:11px;color:#999;margin-top:10px">Terhubung ke Firebase Party Maps (<b>mapsme-5c50b</b>) — chat nyambung antar HP.<br>Klik nama di list Online untuk chat pribadi 1 lawan 1.<br>Setelah login, koordinatmu ikut ke-update otomatis tiap klik tombol apa pun (perlu izin lokasi HP).</div></div></div>
-<div id="ruangModal" class="modal" onclick="if(event.target===this)tutupRuangPribadi()"><div class="boxM"><b>👥 Ruang Chat Pribadi</b><div style="font-size:12px;color:#5d4037">Ruang yang sedang berjalan — klik untuk buka, ✖ untuk hapus ruangnya</div><div id="ruangList" style="margin-top:10px"></div><button class="btn bAbu" style="width:100%;margin-top:8px" onclick="tutupRuangPribadi()">Tutup</button></div></div> <div id="onlineModal" class="modal" onclick="if(event.target===this)tutupOnline()"><div class="boxM"><b>🟢 User Online</b><div style="font-size:12px;color:#5d4037">Klik nama untuk buka chat pribadi</div><div id="onlineListModal" style="margin-top:10px;max-height:40vh;overflow-y:auto">Belum ada yang online</div>
+<div id="ruangModal" class="modal" onclick="if(event.target===this)tutupRuangPribadi()"><div class="boxM"><b>👥 Ruang Chat Pribadi</b><div style="font-size:12px;color:#5d4037">Ruang yang sedang berjalan — klik untuk buka, ✖ untuk hapus ruangnya</div><div id="ruangList" style="margin-top:10px"></div><button class="btn bAbu" style="width:100%;margin-top:8px" onclick="tutupRuangPribadi()">Tutup</button></div></div> <div id="onlineModal" class="modal" onclick="if(event.target===this)tutupOnline()"><div class="boxM"><b>🟢 User Online</b><div style="font-size:12px;color:#5d4037">Klik nama untuk lihat profil</div><div id="onlineListModal" style="margin-top:10px;max-height:40vh;overflow-y:auto">Belum ada yang online</div>
 <div style="margin-top:14px"><b>💬 Chat Pribadi</b><div id="privateListModal" style="margin-top:6px">Login dulu untuk chat pribadi</div></div>
 <button class="btn bAbu" style="width:100%;margin-top:12px" onclick="tutupOnline()">Tutup</button></div></div>
-<div id="bayarModal" class="modal" onclick="if(event.target===this)tutupBayar()"><div class="boxM"><b>💳 Buka Chat Pribadi</b><div id="bayarIsi" style="margin-top:10px"></div><button class="btn bAbu" style="width:100%;margin-top:12px" onclick="tutupBayar()">Tutup</button></div></div>
+<div id="profilModal" class="modal" onclick="if(event.target===this)tutupProfilUser()"><div class="boxM"><div id="profilIsi"></div><button class="btn bAbu" style="width:100%;margin-top:12px" onclick="tutupProfilUser()">Tutup</button></div></div><div id="bayarModal" class="modal" onclick="if(event.target===this)tutupBayar()"><div class="boxM"><b>💳 Buka Chat Pribadi</b><div id="bayarIsi" style="margin-top:10px"></div><button class="btn bAbu" style="width:100%;margin-top:12px" onclick="tutupBayar()">Tutup</button></div></div>
 <script>
 // ===== PENGATURAN: ganti dengan URL Firebase Realtime Database kamu =====
 var FB_URL_LIST=['https://mapsme-5c50b-default-rtdb.firebaseio.com','https://mapsme-5c50b-default-rtdb.asia-southeast1.firebasedatabase.app','https://mapsme-5c50b-default-rtdb.europe-west1.firebasedatabase.app'];
@@ -571,7 +572,7 @@ function cariUser(){
     var u=KOORD[n]||{};
     var jarak=(CURRENT_USER&&CURRENT_USER.lat&&u.lat)?(' • 📍 '+formatJarak(jarakKm(CURRENT_USER.lat,CURRENT_USER.lng,u.lat,u.lng))):'';
     var foto=u.foto||'';
-    return '<div style="background:#fff;border:1px solid #ffe0b2;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px">'+(foto?'<img src="'+foto+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover">':'<div class="avatar">'+esc(n.charAt(0).toUpperCase())+'</div>')+'<div style="flex:1;min-width:0"><b>'+esc(n)+'</b><div style="font-size:11px;color:#888">🟢 Online'+jarak+'</div></div><button class="btn bOren" data-n="'+esc(n)+'" onclick="bukaPrivate(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">💬 Chat</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="lompatKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">📍 Peta</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="tampilkanRuteKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">🛣️ Rute</button></div>';
+    return '<div style="background:#fff;border:1px solid #ffe0b2;border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px">'+kartunKecilHTML((KOORD[n]||{}).gender||'Pria')+'<div style="flex:1;min-width:0"><b>'+esc(n)+'</b><div style="font-size:11px;color:#888">🟢 Online'+jarak+'</div></div><button class="btn bOren" data-n="'+esc(n)+'" onclick="bukaProfilUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">👤 Profil</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="lompatKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">📍 Peta</button><button class="btn bPutih" data-n="'+esc(n)+'" onclick="tampilkanRuteKeUser(this.getAttribute(\'data-n\'))" style="padding:6px 10px;font-size:12px">🛣️ Rute</button></div>';
   }).join('');
 }
 
@@ -1191,7 +1192,7 @@ function gerakkanMarkerSaya(lat,lng){
       if(_markerSayaGender!==gender){ _markerSaya.setIcon(L.divIcon({className:'markerSaya',html:htmlIcon,iconSize:[44,54],iconAnchor:[22,54]})); _markerSayaGender=gender; }
     }
     var foto=u.foto||'';
-    _markerSaya.setPopupContent((foto?'<img src="'+foto+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;margin-bottom:4px">':'')+'<b>Kamu</b> 🔴 Online<br>Lat: '+lat+'<br>Lng: '+lng);
+    _markerSaya.setPopupContent('<b>Kamu</b> 🔴 Online<br>Lat: '+lat+'<br>Lng: '+lng);
   }catch(e){}
 }
 async function muatOnlinePeta(){
@@ -1214,9 +1215,9 @@ async function muatOnlinePeta(){
     let foto=u.foto||(me && CURRENT_USER.foto)||'';
     let gender=(u.gender||(me&&CURRENT_USER.gender)||'Pria');
     let kartun=(gender==='Wanita'?SVG_ORANG_JALAN_WANITA:SVG_ORANG_JALAN);
-    let pin=me?kartun:(foto?'<img class="fotoJalan" src="'+foto+'" style="width:36px;height:36px;border-radius:50%;border:2px solid #e53935;object-fit:cover;box-shadow:0 1px 5px rgba(0,0,0,.4)">':kartun);
+    let pin=kartun;
     let jrk=(CURRENT_USER && CURRENT_USER.lat!=null && !me)?jarakKm(CURRENT_USER.lat,CURRENT_USER.lng,u.lat,u.lng):null;
-    let m=L.marker([u.lat,u.lng],{icon:L.divIcon({className:'', html:'<div style="text-align:center;line-height:1">'+pin+'<br><span style="font-size:10px;background:#fff;padding:1px 5px;border-radius:8px;border:1px solid #ddd">'+(me?'Kamu':u.nama)+'<br><span style="font-size:9px;color:#555">📍 '+koor+'</span></span></div>', iconSize:[44,54], iconAnchor:[22,54]})}).bindPopup((foto?'<img src="'+foto+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;margin-bottom:4px">':'')+'<b>'+(me?'Kamu':u.nama)+'</b> 🔴 Online<br>Lat: '+u.lat+'<br>Lng: '+u.lng+(me?'':('<br>📏 Jarak: '+(jrk==null?'— belum ada posisi kamu':formatJarak(jrk))+(jrk!=null && jrk>11?' <span style="color:#d32f2f">(lebih dari 11 km)</span>':'')+'<br><button class="btn bOren" data-n="'+esc(u.nama)+'" onclick="tampilkanRuteKeUser(this.getAttribute(\'data-n\'))" style="margin-top:4px;padding:4px 8px;font-size:11px">🛣️ Rute ke '+esc(u.nama)+'</button>')));
+    let m=L.marker([u.lat,u.lng],{icon:L.divIcon({className:'', html:'<div style="text-align:center;line-height:1">'+pin+'<br><span style="font-size:10px;background:#fff;padding:1px 5px;border-radius:8px;border:1px solid #ddd">'+(me?'Kamu':u.nama)+'<br><span style="font-size:9px;color:#555">📍 '+koor+'</span></span></div>', iconSize:[44,54], iconAnchor:[22,54]})}).bindPopup('<b>'+(me?'Kamu':u.nama)+'</b> 🔴 Online<br>Lat: '+u.lat+'<br>Lng: '+u.lng+(me?'':('<br>📏 Jarak: '+(jrk==null?'— belum ada posisi kamu':formatJarak(jrk))+(jrk!=null && jrk>11?' <span style="color:#d32f2f">(lebih dari 11 km)</span>':'')+'<br><button class="btn bOren" data-n="'+esc(u.nama)+'" onclick="tampilkanRuteKeUser(this.getAttribute(\'data-n\'))" style="margin-top:4px;padding:4px 8px;font-size:11px">🛣️ Rute ke '+esc(u.nama)+'</button>')));
     m.addTo(_petaOnlineLayer);
     _petaOnlineMarkers.push({data:u, marker:m});
   });
@@ -1596,7 +1597,7 @@ function aturMapNempel(){
   m.style.top=pad+'px';
 }
 if(window.addEventListener){ window.addEventListener('resize', aturMapNempel); window.addEventListener('orientationchange', aturMapNempel); }
-var APP_VERSI='V17.4.96';
+var APP_VERSI='V17.4.97';
 var _bannerIklanLink='', _bannerIklanTerakhir='', _bannerIklanTutup=false;
 function tutupBannerIklan(){ _bannerIklanTutup=true; let b=document.getElementById('bannerIklan'); if(b) b.style.display='none'; }
 function bukaBannerIklan(){ if(_bannerIklanLink) window.open(_bannerIklanLink,'_blank'); }
@@ -1638,7 +1639,7 @@ async function tampilHalaman(nama){
   tutupDropdownLokasi();
   if(nama!=='peta' && _petaFullscreen){ _petaFullscreen=false; document.body.classList.remove('peta-fullscreen'); }
   if(nama==='peta'){ try{ aturMapNempel(); }catch(e){} }
-  let chat=document.getElementById('wrap'); let bar=document.getElementById('roomBar'); let peta=document.getElementById('petaPage'); let tempat=document.getElementById('tempatPage');
+  let chat=document.getElementById('wrap'); let bar=document.getElementById('roomBar'); let peta=document.getElementById('petaPage'); let tempat=document.getElementById('tempatPage'); let online=document.getElementById('onlinePage');
   let tC=document.getElementById('tabChat'); let tP=document.getElementById('tabPeta');
   if(tC) tC.className='btn '+(nama==='chat'?'bOren':'bPutih');
   if(tP) tP.className='btn '+(nama==='peta'?'bOren':'bPutih');
@@ -1647,6 +1648,7 @@ async function tampilHalaman(nama){
     if(bar) bar.style.display='none';
     if(peta) peta.style.display='block';
     if(tempat) tempat.style.display='none';
+    if(online) online.style.display='none';
     document.body.classList.add('peta-fullscreen'); _petaFullscreen=true;
     await muatTempatPeta();
     if(!FB_ON) muatHargaCache();
@@ -1671,8 +1673,18 @@ async function tampilHalaman(nama){
     if(bar) bar.style.display='none';
     if(peta) peta.style.display='none';
     if(tempat) tempat.style.display='block';
+    if(online) online.style.display='none';
     pindahBagianTempat();
     try{ renderFilterBawah(); }catch(e){}
+    if(_petaInterval){ clearInterval(_petaInterval); _petaInterval=null; }
+    if(_hargaInterval){ clearInterval(_hargaInterval); _hargaInterval=null; }
+  } else if(nama==='online'){
+    if(chat) chat.style.display='none';
+    if(bar) bar.style.display='none';
+    if(peta) peta.style.display='none';
+    if(tempat) tempat.style.display='none';
+    if(online) online.style.display='block';
+    renderOnlinePage();
     if(_petaInterval){ clearInterval(_petaInterval); _petaInterval=null; }
     if(_hargaInterval){ clearInterval(_hargaInterval); _hargaInterval=null; }
   } else {
@@ -1680,6 +1692,7 @@ async function tampilHalaman(nama){
     if(bar) bar.style.display='';
     if(peta) peta.style.display='none';
     if(tempat) tempat.style.display='none';
+    if(online) online.style.display='none';
     if(_petaInterval){ clearInterval(_petaInterval); _petaInterval=null; }
     if(_hargaInterval){ clearInterval(_hargaInterval); _hargaInterval=null; }
   }
@@ -1841,7 +1854,7 @@ async function cekStatusBayar(){
   alert('Belum disetujui admin. Tunggu sebentar lalu cek lagi.');
 }
 async function bukaPrivate(nama){
-  tutupOnline();
+  tutupOnline(); tutupProfilUser();
   if(!CURRENT_USER){ alert('Login dulu untuk chat pribadi'); bukaLogin(); return; }
   if(!nama) return;
   if(nama===CURRENT_USER.nama){ alert('Itu kamu sendiri 😄'); return; }
@@ -1918,6 +1931,41 @@ function setRoomTitle(){
     let qr=document.getElementById('quickReply'); if(qr) qr.style.display='none';
   }
 }
+function kartunKecilHTML(gender){
+  var k=(gender==='Wanita'?SVG_ORANG_JALAN_WANITA:SVG_ORANG_JALAN);
+  return '<div style="width:30px;height:46px;overflow:hidden;flex-shrink:0"><div style="transform:scale(.72);transform-origin:top left">'+k+'</div></div>';
+}
+var _onlinePageData=[];
+async function renderOnlinePage(){
+  let el=document.getElementById('onlinePageList'); if(!el) return;
+  let arr=[];
+  if(FB_ON){
+    try{ let r=await fbFetch('/online.json'); let d=await r.json()||{}; let now=Date.now();
+      arr=Object.values(d).map(u=>u||{}).map(u=>({nama:u.nama||u.name||u.user||'',role:u.role||'',status:u.status||'',kota:u.kota||u.city||'',lat:u.lat||null,lng:u.lng||null,t:u.t||u.time||u.timestamp||u.lastSeen||0,foto:u.foto||'',gender:u.gender||'Pria'})).filter(u=>u.nama && (!u.t || now-u.t<120000));
+    }catch(e){}
+  } else {
+    try{ let k=JSON.parse(localStorage.getItem('party_koordinat')||'{}'); arr=Object.values(k).map(v=>({nama:v.nama||'',status:'',kota:'',lat:v.lat,lng:v.lng,t:v.t||0,foto:v.foto||'',gender:v.gender||'Pria'})).filter(u=>u.nama); }catch(e){}
+    if(CURRENT_USER && CURRENT_USER.lat && !arr.find(x=>x.nama===CURRENT_USER.nama)) arr.unshift({nama:CURRENT_USER.nama,status:CURRENT_USER.status||'',kota:CURRENT_USER.kota||'',lat:CURRENT_USER.lat,lng:CURRENT_USER.lng,t:Date.now(),foto:CURRENT_USER.foto||'',gender:CURRENT_USER.gender||'Pria'});
+  }
+  arr.sort(function(a,b){ let ma=CURRENT_USER&&a.nama===CURRENT_USER.nama, mb=CURRENT_USER&&b.nama===CURRENT_USER.nama; return (mb?1:0)-(ma?1:0); });
+  _onlinePageData=arr;
+  let cnt=document.getElementById('onlinePageCount'); if(cnt) cnt.textContent='('+arr.length+')';
+  el.innerHTML=arr.length?arr.map(u=>{ let me=CURRENT_USER&&u.nama===CURRENT_USER.nama; return '<div class="onUser" data-n="'+esc(u.nama)+'" onclick="bukaProfilUser(this.getAttribute(\'data-n\'))" title="Ketuk untuk lihat profil">'+kartunKecilHTML(u.gender||'Pria')+'<div style="flex:1;min-width:0"><b>'+esc(u.nama)+(me?' (Kamu)':'')+'</b><br><span style="color:#999;font-size:12px">'+esc(u.status||'')+(u.kota?' • '+esc(u.kota):'')+'</span></div><span style="font-size:18px;color:#999">›</span></div>'; }).join(''):'<div style="font-size:13px;color:#777">Belum ada yang online.</div>';
+}
+function bukaProfilUser(nama){
+  if(!nama) return;
+  let u=(_onlinePageData||[]).find(x=>x.nama===nama);
+  if(!u && CURRENT_USER && CURRENT_USER.nama===nama) u={nama:CURRENT_USER.nama,status:CURRENT_USER.status||'',kota:CURRENT_USER.kota||'',lat:CURRENT_USER.lat,lng:CURRENT_USER.lng,t:CURRENT_USER.tKoord||Date.now(),foto:CURRENT_USER.foto||'',gender:CURRENT_USER.gender||'Pria'};
+  if(!u){ let k=KOORD[nama]; if(k) u={nama:nama,status:'',kota:'',lat:k.lat,lng:k.lng,t:k.t||0,foto:k.foto||'',gender:k.gender||'Pria'}; }
+  if(!u) return;
+  let me=CURRENT_USER&&u.nama===CURRENT_USER.nama;
+  let kartun=(u.gender==='Wanita'?SVG_ORANG_JALAN_WANITA:SVG_ORANG_JALAN);
+  let fotoHtml=u.foto?'<img src="'+u.foto+'" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #ff8c00;display:block;margin:0 auto 8px">':'<div style="width:64px;height:66px;margin:0 auto 8px;display:flex;justify-content:center;align-items:flex-start">'+kartun+'</div>';
+  let isi=document.getElementById('profilIsi'); if(!isi) return;
+  isi.innerHTML=fotoHtml+'<div style="text-align:center"><b style="font-size:18px">'+esc(u.nama)+(me?' (Kamu)':'')+'</b><div style="font-size:13px;color:#666">'+(u.gender==='Wanita'?'👧 Wanita':'👦 Pria')+(u.kota?' • '+esc(u.kota):'')+'</div><div style="font-size:13px;color:#666">'+esc(u.status||'')+'</div>'+(u.lat!=null?'<div style="font-size:12px;color:#888;margin-top:6px">📍 '+u.lat.toFixed(5)+', '+u.lng.toFixed(5)+'</div>':'<div style="font-size:12px;color:#888;margin-top:6px">📍 Belum ada posisi</div>')+'</div>'+(me?'':'<button class="btn bOren" style="width:100%;margin-top:12px" data-n="'+esc(u.nama)+'" onclick="tutupProfilUser();bukaPrivate(this.getAttribute(\'data-n\'))">💬 Chat</button>'+(u.lat!=null?'<button class="btn bPutih" style="width:100%;margin-top:8px" data-n="'+esc(u.nama)+'" onclick="tutupProfilUser();tampilkanRuteKeUser(this.getAttribute(\'data-n\'))">🛣️ Rute ke '+esc(u.nama)+'</button>':''));
+  document.getElementById('profilModal').classList.add('show');
+}
+function tutupProfilUser(){ let m=document.getElementById('profilModal'); if(m) m.classList.remove('show'); }
 // ===== Modal User Online =====
 function bukaOnline(){ sinkronOnlineModal(); document.getElementById('onlineModal').classList.add('show'); }
 function tutupOnline(){ document.getElementById('onlineModal').classList.remove('show'); }
@@ -1984,7 +2032,7 @@ function renderMapPribadi(){
     pts.forEach(function(q){
       let warna=q.cls==='aku'?'#1e7a2e':'#d32f2f';
       let kartunMini=(q.gender==='Wanita'?SVG_ORANG_JALAN_WANITA:SVG_ORANG_JALAN);
-      let pin=(q.cls==='aku')?kartunMini:(q.foto?'<img class="fotoJalan" src="'+q.foto+'" style="width:34px;height:34px;border-radius:50%;border:2px solid '+warna+';object-fit:cover;box-shadow:0 1px 4px rgba(0,0,0,.4)">':kartunMini);
+      let pin=kartunMini;
       let html='<div style="text-align:center;line-height:1">'+pin+'<br><span style="font-size:11px;font-weight:800;background:#fff;padding:1px 6px;border-radius:10px;white-space:nowrap;color:'+warna+'">'+esc(q.label)+'</span></div>';
       L.marker([q.lat,q.lng],{icon:L.divIcon({className:'',html:html,iconSize:[40,54],iconAnchor:[20,54]})}).addTo(_petaMiniLayer);
     });
@@ -2008,7 +2056,7 @@ function renderMapPribadi(){
       let x=((q.lng-minLng)/(maxLng-minLng)*100).toFixed(1);
       let y=(100-((q.lat-minLat)/(maxLat-minLat)*100)).toFixed(1);
       let kartunFb=(q.gender==='Wanita'?SVG_ORANG_JALAN_WANITA:SVG_ORANG_JALAN);
-      let pinFb=(q.cls==='aku')?kartunFb:(q.foto?'<img class="fotoJalan" src="'+q.foto+'" style="width:26px;height:26px;border-radius:50%;border:2px solid red;object-fit:cover">':kartunFb);
+      let pinFb=kartunFb;
       return '<div class="pinPeta '+q.cls+'" style="left:'+x+'%;top:'+y+'%">'+pinFb+'<span>'+esc(q.label)+'</span></div>';
     }).join('');
   }
@@ -2056,12 +2104,12 @@ async function publishOnline(){
 }
 async function loadOnline(){
   let list=document.getElementById('onlineList'), cnt=document.getElementById('onlineCount');
-  if(!FB_ON){ try{ KOORD=JSON.parse(localStorage.getItem('party_koordinat')||'{}'); }catch(e){ KOORD={}; } if(CURRENT_USER && CURRENT_USER.lat) KOORD[CURRENT_USER.nama]={nama:CURRENT_USER.nama,lat:CURRENT_USER.lat,lng:CURRENT_USER.lng,t:Date.now(),gender:CURRENT_USER.gender||'Pria',foto:CURRENT_USER.foto||''}; let arr=CURRENT_USER?[CURRENT_USER]:[]; if(cnt) cnt.textContent=arr.length; if(list) list.innerHTML=arr.length?arr.map(u=>'<div class="onUser" data-n="'+esc(u.nama)+'" onclick="bukaPrivate(this.getAttribute(\'data-n\'))" title="Klik untuk chat pribadi">'+(u.foto?'<img src="'+u.foto+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0">':'<div class="avatar">'+esc((u.nama||'?').charAt(0).toUpperCase())+'</div>')+'<div><b>'+esc(u.nama)+(u.lat?' 📍':'')+'</b><br><span style="color:#999">'+esc(u.status||'')+'</span></div></div>').join(''):'Belum ada yang online'; sinkronOnlineModal(); renderMapPribadi(); return; }
+  if(!FB_ON){ try{ KOORD=JSON.parse(localStorage.getItem('party_koordinat')||'{}'); }catch(e){ KOORD={}; } if(CURRENT_USER && CURRENT_USER.lat) KOORD[CURRENT_USER.nama]={nama:CURRENT_USER.nama,lat:CURRENT_USER.lat,lng:CURRENT_USER.lng,t:Date.now(),gender:CURRENT_USER.gender||'Pria',foto:CURRENT_USER.foto||''}; let arr=CURRENT_USER?[CURRENT_USER]:[]; if(cnt) cnt.textContent=arr.length; if(list) list.innerHTML=arr.length?arr.map(u=>'<div class="onUser" data-n="'+esc(u.nama)+'" onclick="bukaProfilUser(this.getAttribute(\'data-n\'))" title="Klik untuk lihat profil">'+kartunKecilHTML(u.gender||'Pria')+'<div><b>'+esc(u.nama)+(u.lat?' 📍':'')+'</b><br><span style="color:#999">'+esc(u.status||'')+'</span></div></div>').join(''):'Belum ada yang online'; sinkronOnlineModal(); renderMapPribadi(); return; }
   try{
     let r=await fbFetch('/online.json'); let d=await r.json()||{}; let now=Date.now(); KOORD={}; Object.values(d).forEach(u=>{ let nm=u&&(u.nama||u.name||u.user||''); if(u && nm && u.lat) KOORD[nm]={lat:u.lat,lng:u.lng,t:u.t||u.time||0,foto:u.foto||'',gender:u.gender||''}; });
-    let arr=Object.values(d).map(u=>u||{}).map(u=>({nama:u.nama||u.name||u.user||u.pengirim||'',role:u.role||'',status:u.status||'',kota:u.kota||u.city||'',lat:u.lat||null,lng:u.lng||null,t:u.t||u.time||u.timestamp||u.lastSeen||0,foto:u.foto||''})).filter(u=>u.nama && (!u.t || now-u.t<120000));
+    let arr=Object.values(d).map(u=>u||{}).map(u=>({nama:u.nama||u.name||u.user||u.pengirim||'',role:u.role||'',status:u.status||'',kota:u.kota||u.city||'',lat:u.lat||null,lng:u.lng||null,t:u.t||u.time||u.timestamp||u.lastSeen||0,foto:u.foto||'',gender:u.gender||'Pria'})).filter(u=>u.nama && (!u.t || now-u.t<120000));
     if(cnt) cnt.textContent=arr.length;
-    if(list) list.innerHTML=arr.length?arr.map(u=>'<div class="onUser" data-n="'+esc(u.nama)+'" onclick="bukaPrivate(this.getAttribute(\'data-n\'))" title="Klik untuk chat pribadi">'+(u.foto?'<img src="'+u.foto+'" style="width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0">':'<div class="avatar">'+esc((u.nama||'?').charAt(0).toUpperCase())+'</div>')+'<div><b>'+esc(u.nama)+(u.lat?' 📍':'')+'</b><br><span style="color:#999">'+esc(u.status||'')+' • '+esc(u.kota||'')+'</span></div></div>').join(''):'Belum ada yang online'; sinkronOnlineModal(); renderMapPribadi();
+    if(list) list.innerHTML=arr.length?arr.map(u=>'<div class="onUser" data-n="'+esc(u.nama)+'" onclick="bukaProfilUser(this.getAttribute(\'data-n\'))" title="Klik untuk lihat profil">'+kartunKecilHTML(u.gender||'Pria')+'<div><b>'+esc(u.nama)+(u.lat?' 📍':'')+'</b><br><span style="color:#999">'+esc(u.status||'')+' • '+esc(u.kota||'')+'</span></div></div>').join(''):'Belum ada yang online'; sinkronOnlineModal(); renderMapPribadi();
   }catch(e){}
 }
 // ===== Emoji =====
